@@ -1,0 +1,855 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Auditoria de Preços Casa Teruya</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: faixa verde da marca no topo, abas em seta, uma coluna de trabalho larga; tabelas viram cartões no celular */
+:root{
+  --bg:#F2EFED; --surface:#FFFFFF; --ink:#212121; --muted:#5C5A57; --line:#DDD6D1;
+  --brand:#002F1B; --brand-ink:#FFFFFF; --red:#BD0000; --orange:#FF8A0D; --link:#BD0000;
+  --field:#FFFFFF; --hover:#F8F5F3;
+  --s-abaixo:#BD0000; --t-abaixo:#FBE3E3;
+  --s-acima:#C84B20; --t-acima:#FDE8DC;
+  --s-oferta:#8A5A00; --t-oferta:#FFF0D1;
+  --s-sem:#4E4E4C; --t-sem:#ECEAE8;
+  --s-naocad:#A3334B; --t-naocad:#F9D2DB;
+  --s-ok:#2E7A4D; --t-ok:#E1F1E7;
+  --font:'Cera Pro','Hanken Grotesk',Verdana,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1711; --surface:#12231A; --ink:#F2EFED; --muted:#B4ADA7; --line:#27392F;
+  --brand:#002F1B; --brand-ink:#FFFFFF; --red:#F46262; --orange:#FF8A0D; --link:#F46262;
+  --field:#0E1D15; --hover:#172C21;
+  --s-abaixo:#F46262; --t-abaixo:#3A1616;
+  --s-acima:#EAA363; --t-acima:#3A2414;
+  --s-oferta:#FEBD63; --t-oferta:#352A12;
+  --s-sem:#C9C4BF; --t-sem:#26302B;
+  --s-naocad:#F2A0B5; --t-naocad:#3A1A24;
+  --s-ok:#7FD3A0; --t-ok:#143022;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1711; --surface:#12231A; --ink:#F2EFED; --muted:#B4ADA7; --line:#27392F;
+  --brand:#002F1B; --brand-ink:#FFFFFF; --red:#F46262; --orange:#FF8A0D; --link:#F46262;
+  --field:#0E1D15; --hover:#172C21;
+  --s-abaixo:#F46262; --t-abaixo:#3A1616;
+  --s-acima:#EAA363; --t-acima:#3A2414;
+  --s-oferta:#FEBD63; --t-oferta:#352A12;
+  --s-sem:#C9C4BF; --t-sem:#26302B;
+  --s-naocad:#F2A0B5; --t-naocad:#3A1A24;
+  --s-ok:#7FD3A0; --t-ok:#143022;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--brand);color:var(--brand-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand svg{width:42px;height:auto;flex:none}
+.brand h1{margin:0;font-size:1.15rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}
+.brand small{display:block;font-weight:400;text-transform:none;letter-spacing:0;opacity:.8;font-size:.8rem}
+.auditor{margin-left:auto;display:flex;align-items:center;gap:8px}
+.auditor label{font-size:.8rem;opacity:.85}
+.auditor input{width:170px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:4px;padding:7px 9px;font:inherit}
+.auditor input::placeholder{color:rgba(255,255,255,.6)}
+.auditor input.erro{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)}
+.basebar{background:var(--surface);border-bottom:1px solid var(--line)}
+.basebar .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding-block:8px;font-size:.85rem;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:6px}
+.dot.on{background:var(--s-ok)} .dot.warn{background:var(--orange)}
+nav.tabs{display:flex;gap:4px;padding-block:16px 0;overflow-x:auto}
+nav.tabs a{--h:40px;display:flex;align-items:center;height:var(--h);padding:0 26px 0 16px;text-decoration:none;color:var(--ink);background:var(--surface);font-weight:700;font-size:.92rem;white-space:nowrap;
+  clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
+nav.tabs a[aria-current="page"]{background:var(--red);color:#fff}
+nav.tabs a:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+main{padding-block:18px 48px}
+section.view{display:grid;gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px}
+.panel h2{margin:0 0 4px;font-size:1.05rem;font-weight:700}
+.hint{color:var(--muted);font-size:.85rem;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.field{display:grid;gap:4px;min-width:0}
+.field label{font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+input,select,button{font:inherit}
+input[type=text],input[type=search],input[type=date],select,.in{background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+#codigo{font-size:1.15rem;padding:12px 14px;flex:1 1 280px;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.btn{border:0;border-radius:4px;padding:9px 16px;font-weight:700;cursor:pointer;background:var(--brand);color:#fff}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.big{padding:12px 22px;font-size:1rem}
+.empty{border:1px dashed var(--line);border-radius:6px;padding:22px;text-align:left;color:var(--muted);display:grid;gap:6px}
+.empty strong{color:var(--ink)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--hover);white-space:nowrap;position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.cod{font-variant-numeric:tabular-nums;word-break:break-all;min-width:120px}
+.price{font-weight:900;font-size:1.02rem}
+.price.oferta{color:var(--red)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:3px;margin-top:4px;background:var(--t-oferta);color:var(--s-oferta)}
+.tag.nf{background:var(--t-naocad);color:var(--s-naocad)}
+.tag.info{background:var(--t-sem);color:var(--s-sem)}
+.aud{display:grid;grid-template-columns:110px 1fr;gap:6px;min-width:300px}
+.aud .in{padding:6px 8px;width:100%}
+.aud .obs{grid-column:1/-1}
+.aud .act{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.aud .sys{font-size:.78rem;color:var(--muted)}
+.aud .msg{font-size:.8rem}
+tr.done td{opacity:.6}
+tr.done td.audcell{opacity:1}
+.pill{display:inline-block;font-weight:700;font-size:.76rem;padding:3px 8px;border-radius:3px;white-space:nowrap}
+.st-ABAIXO{background:var(--t-abaixo);color:var(--s-abaixo)}
+.st-ACIMA{background:var(--t-acima);color:var(--s-acima)}
+.st-OFERTA{background:var(--t-oferta);color:var(--s-oferta)}
+.st-SEM{background:var(--t-sem);color:var(--s-sem)}
+.st-NAOCAD{background:var(--t-naocad);color:var(--s-naocad)}
+.st-OK{background:var(--t-ok);color:var(--s-ok)}
+tr.al-ABAIXO td:first-child{box-shadow:inset 4px 0 var(--s-abaixo)}
+tr.al-ACIMA td:first-child{box-shadow:inset 4px 0 var(--s-acima)}
+tr.al-OFERTA td:first-child{box-shadow:inset 4px 0 var(--s-oferta)}
+tr.al-SEM td:first-child{box-shadow:inset 4px 0 var(--s-sem)}
+tr.al-NAOCAD td:first-child{box-shadow:inset 4px 0 var(--s-naocad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:2px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.stat b{font-size:1.5rem;font-weight:900;font-variant-numeric:tabular-nums}
+.stat span{font-size:.78rem;color:var(--muted)}
+.stat[aria-pressed="true"]{outline:2px solid var(--red)}
+.stat.k-ABAIXO b{color:var(--s-abaixo)} .stat.k-ACIMA b{color:var(--s-acima)} .stat.k-OFERTA b{color:var(--s-oferta)} .stat.k-SEM b{color:var(--s-sem)} .stat.k-NAOCAD b{color:var(--s-naocad)} .stat.k-OK b{color:var(--s-ok)}
+.map td,.map th{vertical-align:middle}
+.chip{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:3px}
+.chip.ok{background:var(--t-ok);color:var(--s-ok)} .chip.conf{background:var(--t-oferta);color:var(--s-oferta)} .chip.miss{background:var(--t-abaixo);color:var(--s-abaixo)} .chip.opt{background:var(--t-sem);color:var(--s-sem)}
+.drop{border:2px dashed var(--line);border-radius:6px;padding:22px;display:grid;gap:8px;justify-items:start}
+.drop.over{border-color:var(--orange);background:var(--hover)}
+.note{font-size:.85rem;padding:10px 12px;border-radius:4px;background:var(--t-oferta);color:var(--s-oferta)}
+.note.ok{background:var(--t-ok);color:var(--s-ok)}
+.note.err{background:var(--t-abaixo);color:var(--s-abaixo)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:.9rem}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.del{background:none;border:1px solid var(--line);color:var(--muted);border-radius:3px;font-size:.75rem;padding:2px 7px;cursor:pointer}
+.del.arm{border-color:var(--red);color:var(--red)}
+.arrowhead{display:inline-block;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid var(--orange);margin-right:6px}
+@media (max-width:760px){
+  .auditor{margin-left:0;width:100%}
+  .auditor input{flex:1}
+  table.res,table.res tbody,table.res tr,table.res td{display:block;width:100%}
+  table.res thead{display:none}
+  table.res tr{border-bottom:6px solid var(--bg);padding:6px 0}
+  table.res td{border:0;padding:4px 12px;display:grid;grid-template-columns:118px 1fr;gap:8px}
+  table.res td::before{content:attr(data-l);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding-top:2px}
+  table.res td.num{text-align:left}
+  table.res td.audcell{display:block}
+  table.res td.audcell::before{display:none}
+  table.res td[colspan]{display:block}
+  table.res td[colspan]::before{display:none}
+  .aud{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="392.6 489.1 359.8 267.3" aria-hidden="true"><path fill="#FFFFFF" d="M 649.6 643.3 L 649.6 756.3 L 495.4 756.3 L 495.4 643.3 L 572.5 566.2 Z"/><path fill="#BD0000" d="M 495.4 643.3 L 392.6 643.3 L 392.6 489.1 L 471.1 489.1 C 486.7 489.1 501.6 495.3 512.6 506.3 L 572.5 566.2 Z"/><path fill="#FF8A0D" d="M 649.6 643.3 L 752.3 643.3 L 752.3 489.1 L 673.8 489.1 C 658.3 489.1 643.4 495.3 632.4 506.3 L 572.5 566.2 Z"/></svg>
+      <h1>Auditoria de preços<small>Casa Teruya · relatório 8004</small></h1>
+    </div>
+    <div class="auditor">
+      <label for="auditor">Auditor</label>
+      <input id="auditor" type="text" placeholder="Seu nome" autocomplete="name">
+    </div>
+  </div>
+</header>
+<div class="basebar"><div class="wrap" id="basebar"><span><span class="dot" id="basedot"></span><span id="basetxt">Conectando à base da equipe…</span></span></div></div>
+
+<div class="wrap">
+  <nav class="tabs" aria-label="Seções">
+    <a href="#consulta" data-v="consulta">Consulta rápida</a>
+    <a href="#auditados" data-v="auditados">Itens auditados</a>
+    <a href="#relatorio" data-v="relatorio">Relatório 8004</a>
+  </nav>
+
+  <main>
+    <!-- CONSULTA -->
+    <section class="view" id="v-consulta">
+      <div class="panel">
+        <form id="fconsulta" class="row" autocomplete="off">
+          <div class="field" style="flex:1 1 320px">
+            <label for="codigo">Bipe ou digite o código</label>
+            <input id="codigo" type="search" inputmode="text" placeholder="EAN, DUN-14 ou SKU · vários: separe por espaço ou vírgula" enterkeyhint="search">
+          </div>
+          <button class="btn red big" type="submit">Consultar</button>
+          <button class="btn ghost" type="button" id="limpar">Limpar resultados</button>
+        </form>
+        <p class="hint" style="margin-top:8px">De 8 a 14 dígitos conta como código de barras; mais curto, como SKU. Zeros à esquerda, espaços e pontos são ignorados.</p>
+      </div>
+      <div id="resarea"></div>
+    </section>
+
+    <!-- ITENS AUDITADOS -->
+    <section class="view" id="v-auditados" hidden>
+      <div class="panel">
+        <div class="row">
+          <div class="field"><label for="fde">De</label><input id="fde" type="date"></div>
+          <div class="field"><label for="fate">Até</label><input id="fate" type="date"></div>
+          <div class="field"><label for="fsit">Situação</label>
+            <select id="fsit"><option value="">Todas</option><option value="ALERTA">Só alertas</option></select></div>
+          <div class="field" style="flex:1 1 200px"><label for="ftxt">Buscar</label><input id="ftxt" type="search" placeholder="SKU, código, descrição, auditor"></div>
+          <button class="btn ghost" type="button" id="fhoje">Hoje</button>
+          <button class="btn ghost" type="button" id="ftudo">Tudo</button>
+          <button class="btn red" type="button" id="baixar">Baixar planilha</button>
+        </div>
+        <p class="hint" id="dlmsg" style="margin-top:8px">A planilha sai com as abas Auditoria, Alertas e Resumo, já com filtros e cores, usando o filtro desta tela.</p>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div id="audarea"></div>
+    </section>
+
+    <!-- RELATÓRIO -->
+    <section class="view" id="v-relatorio" hidden>
+      <div class="panel">
+        <h2>Base atual</h2>
+        <dl class="kv" id="basekv" style="margin-top:8px"><dt>Situação</dt><dd>Nenhuma base carregada ainda.</dd></dl>
+      </div>
+      <div class="panel">
+        <h2>Carregar o relatório 8004</h2>
+        <p class="hint">Arquivo .xls, .xlsx ou .csv. Colunas de estoque e saldo são ignoradas. Depois de processada, a base fica salva para toda a equipe, inclusive no celular.</p>
+        <label class="drop" id="drop" for="arquivo" style="margin-top:12px">
+          <strong>Arraste o 8004.xls aqui ou toque para escolher</strong>
+          <span class="hint" id="arqnome">Nenhum arquivo escolhido</span>
+          <input id="arquivo" type="file" accept=".xls,.xlsx,.csv" hidden>
+        </label>
+      </div>
+      <div class="panel" id="mappanel" hidden>
+        <h2>Colunas que vou usar</h2>
+        <p class="hint" id="mapinfo"></p>
+        <div class="tblwrap" style="margin-top:10px"><table class="map"><thead><tr><th>Campo</th><th>Coluna do arquivo</th><th>Situação</th></tr></thead><tbody id="maptb"></tbody></table></div>
+        <h2 style="margin-top:16px">Prévia (5 primeiras linhas)</h2>
+        <div class="tblwrap" style="margin-top:6px"><table><thead><tr><th>SKU</th><th>Cód. Barras</th><th>Descrição</th><th class="num">Regular</th><th class="num">Oferta</th><th>Início</th><th>Fim</th></tr></thead><tbody id="prevtb"></tbody></table></div>
+        <div id="confbox" style="margin-top:14px"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn red big" id="processar" type="button" disabled>Processar e salvar para a equipe</button>
+          <span class="hint" id="procmsg"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script>
+(function(){
+"use strict";
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2 = n => Math.round(n * 100) / 100;
+const money = n => n == null || isNaN(n) ? '' : n.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+const pct = n => n == null ? '' : (n * 100).toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1}) + '%';
+const pad = n => String(n).padStart(2, '0');
+const isoDay = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => isoDay(new Date());
+const brDate = iso => iso ? iso.split('-').reverse().join('/') : '';
+const brDateTime = ms => { const d = new Date(ms); return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const ls = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+const use = n => (window.claude && typeof window.claude.use === 'function') ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+
+/* Código: só dígitos (ou alfanumérico p/ SKU), sem zeros à esquerda */
+function normCode(raw){
+  let s = String(raw == null ? '' : raw).toUpperCase().replace(/[^0-9A-Z]/g, '');
+  const t = s.replace(/^0+/, '');
+  return t || (s ? '0' : '');
+}
+function cellText(v){
+  if (v == null) return '';
+  if (v instanceof Date) return isoDay(v);
+  if (typeof v === 'number') return Number.isInteger(v) ? String(v) : String(v);
+  return String(v).trim();
+}
+function barText(v){
+  if (typeof v === 'number') return Math.round(v).toLocaleString('fullwide', {useGrouping:false});
+  return cellText(v).replace(/[\s.]/g, '');
+}
+function parsePrice(v){
+  if (v == null || v === '') return null;
+  if (typeof v === 'number') return isNaN(v) ? null : r2(v);
+  let s = String(v).replace(/R\$|\s/g, '');
+  if (!s) return null;
+  if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+  const n = parseFloat(s);
+  return isNaN(n) ? null : r2(n);
+}
+function parseDate(v){
+  if (v == null || v === '') return '';
+  if (v instanceof Date) return isNaN(v) ? '' : isoDay(v);
+  if (typeof v === 'number') { const d = new Date(Math.round((v - 25569) * 86400000)); return isoDay(new Date(d.getTime() + d.getTimezoneOffset() * 60000)); }
+  const s = String(v).trim();
+  let m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/);
+  if (m) { let y = +m[3]; if (y < 100) y += 2000; return y + '-' + pad(m[2]) + '-' + pad(m[1]); }
+  m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? m[1] + '-' + m[2] + '-' + m[3] : '';
+}
+
+/* ---------- situações ---------- */
+const ST = {
+  ABAIXO: {n:1, label:'Etiqueta abaixo do sistema', fill:'F8C9C9'},
+  ACIMA:  {n:2, label:'Etiqueta acima do sistema',  fill:'FDDCC6'},
+  OFERTA: {n:3, label:'Oferta não sinalizada',      fill:'FFE8A8'},
+  SEM:    {n:4, label:'Sem etiqueta',               fill:'E3E1DF'},
+  NAOCAD: {n:5, label:'Código não cadastrado',      fill:'F9D2DB'},
+  OK:     {n:9, label:'OK (conforme)',              fill:null}
+};
+const ST_KEYS = ['ABAIXO','ACIMA','OFERTA','SEM','NAOCAD','OK'];
+(function(){ const sel = $('#fsit'); ST_KEYS.forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = (ST[k].n < 9 ? ST[k].n + '. ' : '') + ST[k].label; sel.appendChild(o); }); })();
+
+/* ---------- estado ---------- */
+let db = null, userApi = null, uid = null, downloads = null;
+let BASE = null;            // {meta, rows, bySku, byBar}
+let baseVerLoaded = null;
+let audits = [];            // registros
+let localMode = false;
+
+const auditorIn = $('#auditor');
+auditorIn.value = ls.get('ct_auditor') || '';
+auditorIn.addEventListener('input', () => { ls.set('ct_auditor', auditorIn.value.trim()); auditorIn.classList.remove('erro'); });
+
+/* ---------- abas ---------- */
+const VIEWS = ['consulta','auditados','relatorio'];
+function route(){
+  const h = location.hash.replace('#','');
+  const v = VIEWS.includes(h) ? h : 'consulta';
+  VIEWS.forEach(x => { $('#v-' + x).hidden = x !== v; });
+  document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === v ? 'page' : 'false'));
+  if (v === 'consulta') setTimeout(() => $('#codigo').focus(), 0);
+  if (v === 'auditados') renderAudits();
+}
+window.addEventListener('hashchange', route);
+route();
+
+/* ---------- base: índice ---------- */
+function offerOf(row){
+  const ofr = row[4], ini = row[5], fim = row[6];
+  if (!(ofr > 0)) return {ativa:false, valor:null, fora:false};
+  const t = today();
+  const vig = (!ini || ini <= t) && (!fim || fim >= t);
+  return {ativa:vig, valor: vig ? ofr : null, fora:!vig};
+}
+function buildIndex(meta, rows){
+  const bySku = new Map(), byBar = new Map();
+  rows.forEach((r, i) => {
+    bySku.set(normCode(r[0]), i);
+    (r[2] || []).forEach(b => { const k = normCode(b); if (!k) return; const a = byBar.get(k); if (a) { if (!a.includes(i)) a.push(i); } else byBar.set(k, [i]); });
+  });
+  BASE = {meta, rows, bySku, byBar};
+  renderBaseInfo();
+}
+function renderBaseInfo(){
+  const dot = $('#basedot'), txt = $('#basetxt');
+  if (!BASE) {
+    dot.className = 'dot warn';
+    txt.textContent = localMode ? 'Nenhuma base carregada neste aparelho. Carregue o 8004 na aba Relatório.' : 'Nenhuma base carregada ainda. Carregue o 8004 na aba Relatório.';
+    $('#basekv').innerHTML = '<dt>Situação</dt><dd>Nenhuma base carregada ainda.</dd>';
+    return;
+  }
+  const m = BASE.meta;
+  dot.className = 'dot on';
+  txt.textContent = 'Base 8004: ' + m.skus.toLocaleString('pt-BR') + ' SKUs · ' + (m.em ? brDateTime(m.em) : '') + (m.por ? ' · por ' + m.por : '') + (localMode ? ' · só neste aparelho' : '');
+  $('#basekv').innerHTML =
+    '<dt>Arquivo</dt><dd>' + esc(m.arquivo) + '</dd>' +
+    '<dt>Carregado em</dt><dd>' + esc(m.em ? brDateTime(m.em) : '') + '</dd>' +
+    '<dt>Por</dt><dd>' + esc(m.por || '—') + '</dd>' +
+    '<dt>Linhas lidas</dt><dd>' + (m.linhas || 0).toLocaleString('pt-BR') + '</dd>' +
+    '<dt>SKUs</dt><dd>' + (m.skus || 0).toLocaleString('pt-BR') + '</dd>' +
+    '<dt>Códigos de barras</dt><dd>' + (m.barras || 0).toLocaleString('pt-BR') + '</dd>' +
+    '<dt>Colunas usadas</dt><dd>' + esc(Object.entries(m.colunas || {}).map(([k,v]) => k + ' ← ' + v).join(' · ')) + '</dd>' +
+    (m.avisos && m.avisos.length ? '<dt>Avisos</dt><dd>' + esc(m.avisos.join(' · ')) + '</dd>' : '') +
+    (localMode ? '<dt>Compartilhamento</dt><dd>Só neste aparelho (abra a página publicada para salvar para a equipe)</dd>' : '');
+}
+
+/* ---------- consulta ---------- */
+function lookup(raw){
+  const clean = raw.replace(/[\s.\-]/g, '');
+  const digits = /^\d+$/.test(clean);
+  const k = normCode(clean);
+  const isBar = digits && clean.length >= 8;
+  let idxs = [], via = null;
+  if (BASE && k) {
+    const fromBar = () => BASE.byBar.get(k) || [];
+    const fromSku = () => BASE.bySku.has(k) ? [BASE.bySku.get(k)] : [];
+    if (isBar) { idxs = fromBar(); via = 'bar'; if (!idxs.length) { idxs = fromSku(); via = 'sku'; } }
+    else { idxs = fromSku(); via = 'sku'; if (!idxs.length) { idxs = fromBar(); via = 'bar'; } }
+  }
+  return {code: raw, idxs, multi: via === 'bar' && idxs.length > 1};
+}
+
+let resTable = null, resBody = null;
+function ensureResTable(){
+  if (resTable) return;
+  $('#resarea').innerHTML = '';
+  const w = document.createElement('div'); w.className = 'tblwrap';
+  w.innerHTML = '<table class="res"><thead><tr><th>SKU</th><th>Cód. Barras</th><th>Descrição</th><th class="num">Preço Regular (R$)</th><th class="num">Preço Oferta (R$)</th><th>Etiqueta e registro</th></tr></thead><tbody></tbody></table>';
+  $('#resarea').appendChild(w);
+  resTable = w.querySelector('table'); resBody = w.querySelector('tbody');
+}
+function emptyConsulta(){
+  resTable = resBody = null;
+  $('#resarea').innerHTML = BASE
+    ? '<div class="empty"><strong>Pronto para consultar.</strong><span>Bipe uma etiqueta ou digite um SKU. Cada resultado vem com um campo para o preço da gôndola e o botão Registrar.</span></div>'
+    : '<div class="empty"><strong>Ainda não há base 8004.</strong><span>Carregue o relatório na aba <a href="#relatorio" style="color:var(--link)">Relatório 8004</a>. Depois disso, qualquer pessoa da equipe consulta direto daqui, até pelo celular.</span></div>';
+}
+emptyConsulta();
+
+function suggest(info, etq){
+  if (!info) return 'NAOCAD';
+  if (etq == null) return 'SEM';
+  const sys = info.sistema;
+  if (sys == null) return '';
+  if (r2(etq) === r2(sys)) return 'OK';
+  if (info.ofertaAtiva && info.reg != null && r2(etq) === r2(info.reg)) return 'OFERTA';
+  return etq < sys ? 'ABAIXO' : 'ACIMA';
+}
+
+function addResultRow(code, idx, multi){
+  ensureResTable();
+  const tr = document.createElement('tr');
+  let info = null;
+  if (idx >= 0) {
+    const r = BASE.rows[idx], of = offerOf(r);
+    info = {sku: r[0], barras: (r[2] || []).join(' / '), desc: r[1], reg: r[3], ofr: of.valor, ofertaAtiva: of.ativa, fora: of.fora, sistema: of.ativa ? of.valor : r[3]};
+    const tags = [];
+    if (multi) tags.push('<span class="tag">Cód. barras em mais de um SKU</span>');
+    if (of.fora) tags.push('<span class="tag info">Oferta fora da vigência</span>');
+    if (r[3] == null) tags.push('<span class="tag nf">Preço regular ausente no 8004</span>');
+    tr.innerHTML =
+      '<td data-l="SKU" class="cod"><b>' + esc(r[0]) + '</b></td>' +
+      '<td data-l="Cód. Barras" class="cod">' + esc(info.barras || '') + '</td>' +
+      '<td data-l="Descrição">' + esc(r[1]) + (tags.length ? '<div>' + tags.join(' ') + '</div>' : '') + '</td>' +
+      '<td data-l="Preço Regular (R$)" class="num"><span class="price">' + (r[3] == null ? '' : money(r[3])) + '</span></td>' +
+      '<td data-l="Preço Oferta (R$)" class="num">' + (of.ativa ? '<span class="price oferta">' + money(of.valor) + '</span>' : '—') + '</td>';
+  } else {
+    tr.innerHTML = '<td data-l="Código" class="cod"><b>' + esc(code) + '</b></td><td colspan="4"><span class="tag nf">Código não encontrado</span></td>';
+  }
+  tr.className = 'al-' + (info ? '' : 'NAOCAD');
+  const td = document.createElement('td'); td.className = 'audcell'; td.dataset.l = 'Auditoria';
+  const opts = ST_KEYS.map(k => '<option value="' + k + '">' + (k === 'OK' ? 'Conforme' : ST[k].label) + '</option>').join('');
+  td.innerHTML =
+    '<div class="aud">' +
+      '<input class="in etq" type="text" inputmode="decimal" placeholder="Etiqueta R$" aria-label="Preço da etiqueta">' +
+      '<select class="in sit" aria-label="Situação">' + opts + '</select>' +
+      '<input class="in obs" type="text" placeholder="Observação (opcional)" aria-label="Observação">' +
+      '<div class="act"><span class="sys">' + (info && info.sistema != null ? 'Sistema: R$ ' + money(info.sistema) + (info.ofertaAtiva ? ' (oferta)' : '') : (info ? 'Sem preço no sistema' : 'Sem cadastro')) + '</span>' +
+      '<button class="btn red reg" type="button">Registrar</button></div>' +
+      '<div class="msg"></div>' +
+    '</div>';
+  tr.appendChild(td);
+  const etq = td.querySelector('.etq'), sit = td.querySelector('.sit'), btn = td.querySelector('.reg'), msg = td.querySelector('.msg');
+  let manual = false;
+  const upd = () => { if (manual) return; const v = parsePrice(etq.value); const s = suggest(info, v); if (s) sit.value = s; tr.className = 'al-' + (sit.value === 'OK' ? '' : sit.value); };
+  upd();
+  etq.addEventListener('input', upd);
+  etq.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); btn.click(); } });
+  sit.addEventListener('change', () => { manual = true; tr.className = 'al-' + (sit.value === 'OK' ? '' : sit.value); });
+  btn.addEventListener('click', async () => {
+    const auditor = auditorIn.value.trim();
+    if (!auditor) { auditorIn.classList.add('erro'); auditorIn.focus(); msg.textContent = 'Informe seu nome no campo Auditor, no topo.'; msg.style.color = 'var(--red)'; return; }
+    const ev = parsePrice(etq.value);
+    if (etq.value.trim() && ev == null) { msg.textContent = 'Preço da etiqueta inválido. Use o formato 12,90.'; msg.style.color = 'var(--red)'; return; }
+    const status = sit.value;
+    const rec = {
+      ts: Date.now(), dia: today(), auditor, uid: uid || null, codigo: code,
+      sku: info ? String(info.sku) : '', barras: info ? info.barras : (/^\d+$/.test(code.replace(/[\s.\-]/g,'')) ? code : ''),
+      desc: info ? info.desc : '', reg: info ? info.reg : null, ofr: info ? info.ofr : null,
+      desconto: info && info.ofertaAtiva && info.reg ? r2((info.reg - info.ofr) / info.reg * 10000) / 10000 : null,
+      sistema: info ? info.sistema : null, etiqueta: ev,
+      dif: ev != null && info && info.sistema != null ? r2(ev - info.sistema) : null,
+      status, obs: obsJoin(td.querySelector('.obs').value.trim(), multi ? 'Cód. barras em mais de um SKU' : '', info && info.fora ? 'Oferta fora da vigência' : '', info && info.reg == null ? 'Preço regular ausente no 8004' : '')
+    };
+    btn.disabled = true; btn.textContent = 'Salvando…'; msg.textContent = '';
+    try {
+      await saveAudit(rec);
+      btn.textContent = 'Registrado ' + pad(new Date().getHours()) + ':' + pad(new Date().getMinutes());
+      tr.classList.add('done');
+      [etq, sit, td.querySelector('.obs')].forEach(x => x.disabled = true);
+      focusNext(tr);
+    } catch (e) {
+      btn.disabled = false; btn.textContent = 'Registrar';
+      msg.style.color = 'var(--red)';
+      msg.textContent = (e && e.code === 'quota_exceeded') ? 'A base de auditorias está cheia. Baixe a planilha e exclua registros antigos.' : 'Não consegui salvar. Confira a conexão e tente de novo.';
+    }
+  });
+  resBody.insertBefore(tr, resBody.firstChild);
+  return etq;
+}
+function obsJoin(){ return Array.from(arguments).filter(Boolean).join(' · '); }
+function focusNext(){ $('#codigo').focus(); }
+
+$('#fconsulta').addEventListener('submit', e => {
+  e.preventDefault();
+  const inp = $('#codigo');
+  const codes = inp.value.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
+  if (!codes.length) return;
+  if (!BASE) { emptyConsulta(); return; }
+  let firstEtq = null;
+  codes.slice().reverse().forEach(c => {
+    const res = lookup(c);
+    if (!res.idxs.length) firstEtq = addResultRow(c, -1, false);
+    else res.idxs.slice().reverse().forEach(i => { firstEtq = addResultRow(c, i, res.multi); });
+  });
+  inp.value = '';
+  if (codes.length === 1 && firstEtq && matchMedia('(pointer:fine)').matches) inp.focus();
+  else inp.focus();
+});
+$('#limpar').addEventListener('click', () => { emptyConsulta(); $('#codigo').focus(); });
+
+/* ---------- registros ---------- */
+async function saveAudit(rec){
+  if (db) { await db.collection('auditorias').add(rec); return; }
+  rec._id = 'L' + rec.ts + Math.random().toString(36).slice(2, 6);
+  audits.unshift(rec);
+  try { ls.set('ct_audits_local', JSON.stringify(audits.slice(0, 3000))); } catch(e){}
+  renderAudits();
+}
+async function deleteAudit(id){
+  if (db) { await db.doc('auditorias/' + id).delete(); return; }
+  audits = audits.filter(a => a._id !== id);
+  ls.set('ct_audits_local', JSON.stringify(audits));
+  renderAudits();
+}
+
+/* ---------- itens auditados ---------- */
+let statFilter = '';
+['#fde','#fate','#fsit','#ftxt'].forEach(s => $(s).addEventListener('input', () => { if (s === '#fsit') statFilter = ''; renderAudits(); }));
+$('#fhoje').addEventListener('click', () => { $('#fde').value = $('#fate').value = today(); renderAudits(); });
+$('#ftudo').addEventListener('click', () => { $('#fde').value = $('#fate').value = ''; $('#fsit').value = ''; $('#ftxt').value = ''; statFilter = ''; renderAudits(); });
+
+function filtered(){
+  const de = $('#fde').value, ate = $('#fate').value, sit = statFilter || $('#fsit').value, q = $('#ftxt').value.trim().toLowerCase();
+  const qn = normCode(q);
+  return audits.filter(a => {
+    const d = a.dia || isoDay(new Date(a.ts));
+    if (de && d < de) return false;
+    if (ate && d > ate) return false;
+    if (sit === 'ALERTA' && a.status === 'OK') return false;
+    if (sit && sit !== 'ALERTA' && a.status !== sit) return false;
+    if (q) {
+      const hay = [a.sku, a.barras, a.desc, a.auditor, a.obs, a.codigo].join(' ').toLowerCase();
+      if (hay.indexOf(q) < 0 && !(qn && (normCode(a.sku) === qn || String(a.barras).split(' / ').some(b => normCode(b) === qn)))) return false;
+    }
+    return true;
+  });
+}
+function renderAudits(){
+  if ($('#v-auditados').hidden) return;
+  const base = (() => { const keep = statFilter; statFilter = ''; const sv = $('#fsit').value; $('#fsit').value = ''; const l = filtered(); $('#fsit').value = sv; statFilter = keep; return l; })();
+  const list = filtered();
+  const cnt = {}; ST_KEYS.forEach(k => cnt[k] = 0); base.forEach(a => cnt[a.status] = (cnt[a.status] || 0) + 1);
+  const conf = base.length ? cnt.OK / base.length : null;
+  const st = $('#stats'); st.innerHTML = '';
+  const mk = (k, val, lab) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'stat k-' + k; b.setAttribute('aria-pressed', statFilter === k ? 'true' : 'false'); b.innerHTML = '<b>' + esc(val) + '</b><span>' + esc(lab) + '</span>'; b.addEventListener('click', () => { statFilter = (statFilter === k || k === 'ALL') ? '' : k; renderAudits(); }); st.appendChild(b); };
+  mk('ALL', base.length.toLocaleString('pt-BR'), 'Itens auditados');
+  mk('OK', conf == null ? '—' : pct(conf), 'Conformidade');
+  ['ABAIXO','ACIMA','OFERTA','SEM','NAOCAD'].forEach(k => mk(k, cnt[k], ST[k].n + '. ' + ST[k].label));
+  const area = $('#audarea');
+  if (!audits.length) { area.innerHTML = '<div class="empty"><strong>Nenhum item auditado ainda.</strong><span>Na Consulta rápida, informe o preço da etiqueta e toque em Registrar. Cada registro aparece aqui para toda a equipe, com data, auditor e situação.</span></div>'; return; }
+  if (!list.length) { area.innerHTML = '<div class="empty"><strong>Nada com esse filtro.</strong><span>Mude o período, a situação ou a busca.</span></div>'; return; }
+  const max = 500, shown = list.slice(0, max);
+  let h = '<div class="tblwrap"><table class="res"><thead><tr><th>Data/Hora</th><th>Auditor</th><th>SKU</th><th>Cód. Barras</th><th>Descrição</th><th class="num">Regular</th><th class="num">Oferta</th><th class="num">Sistema</th><th class="num">Etiqueta</th><th class="num">Diferença</th><th>Situação</th><th>Observação</th><th></th></tr></thead><tbody>';
+  shown.forEach(a => {
+    h += '<tr class="al-' + (a.status === 'OK' ? '' : esc(a.status)) + '">' +
+      '<td data-l="Data/Hora" class="num">' + esc(brDateTime(a.ts)) + '</td>' +
+      '<td data-l="Auditor">' + esc(a.auditor) + '</td>' +
+      '<td data-l="SKU" class="cod">' + esc(a.sku || a.codigo) + '</td>' +
+      '<td data-l="Cód. Barras" class="cod">' + esc(a.barras) + '</td>' +
+      '<td data-l="Descrição">' + esc(a.desc) + '</td>' +
+      '<td data-l="Regular" class="num">' + money(a.reg) + '</td>' +
+      '<td data-l="Oferta" class="num">' + (a.ofr ? money(a.ofr) : '—') + '</td>' +
+      '<td data-l="Sistema" class="num"><b>' + money(a.sistema) + '</b></td>' +
+      '<td data-l="Etiqueta" class="num">' + money(a.etiqueta) + '</td>' +
+      '<td data-l="Diferença" class="num">' + (a.dif == null ? '' : (a.dif > 0 ? '+' : '') + money(a.dif)) + '</td>' +
+      '<td data-l="Situação"><span class="pill st-' + esc(a.status) + '">' + esc(ST[a.status] ? ST[a.status].label : a.status) + '</span></td>' +
+      '<td data-l="Observação">' + esc(a.obs) + '</td>' +
+      '<td data-l=""><button class="del" type="button" data-id="' + esc(a._id) + '">Excluir</button></td></tr>';
+  });
+  h += '</tbody></table></div>';
+  if (list.length > max) h += '<p class="hint" style="margin-top:6px">Mostrando ' + max + ' de ' + list.length.toLocaleString('pt-BR') + '. A planilha leva todos.</p>';
+  area.innerHTML = h;
+  area.querySelectorAll('.del').forEach(b => b.addEventListener('click', async () => {
+    if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Confirmar'; setTimeout(() => { b.classList.remove('arm'); b.textContent = 'Excluir'; }, 4000); return; }
+    b.disabled = true;
+    try { await deleteAudit(b.dataset.id); } catch(e){ b.disabled = false; b.textContent = 'Sem permissão'; }
+  }));
+}
+
+/* ---------- planilha ---------- */
+const HDR = {font:{bold:true, color:{rgb:'FFFFFF'}, name:'Calibri'}, fill:{patternType:'solid', fgColor:{rgb:'002F1B'}}, alignment:{vertical:'center', wrapText:true}};
+const TITLE = {font:{bold:true, sz:14, color:{rgb:'BD0000'}}};
+const BOLD = {font:{bold:true}};
+const SUB = {font:{bold:true, color:{rgb:'002F1B'}}, fill:{patternType:'solid', fgColor:{rgb:'F2EFED'}}};
+function excelSerial(ms){ const d = new Date(ms); return (ms - d.getTimezoneOffset() * 60000) / 86400000 + 25569; }
+function C(v, opt){ opt = opt || {}; if (v == null || v === '') return opt.s ? {t:'s', v:'', s:opt.s} : null; const c = typeof v === 'number' ? {t:'n', v} : {t:'s', v:String(v)}; if (opt.z) c.z = opt.z; if (opt.s) c.s = opt.s; return c; }
+function sheet(rows, widths, filterRange){
+  const ws = {}; let maxC = 0;
+  rows.forEach((r, ri) => { r.forEach((c, ci) => { if (c) ws[XLSX.utils.encode_cell({r:ri, c:ci})] = c; }); maxC = Math.max(maxC, r.length); });
+  ws['!ref'] = XLSX.utils.encode_range({s:{r:0,c:0}, e:{r:Math.max(rows.length - 1, 0), c:Math.max(maxC - 1, 0)}});
+  if (widths) ws['!cols'] = widths.map(w => ({wch:w}));
+  if (filterRange) ws['!autofilter'] = {ref: filterRange};
+  return ws;
+}
+const AUD_H = ['Data/Hora','Auditor','SKU','Cód. Barras','Descrição','Preço Regular','Preço Oferta','% Desconto','Preço Sistema','Preço Etiqueta','Diferença','Status','Observação'];
+const AUD_W = [16,16,11,30,42,13,13,11,13,13,11,28,40];
+function audRow(a){
+  const fill = ST[a.status] && ST[a.status].fill;
+  const s = fill ? {fill:{patternType:'solid', fgColor:{rgb:fill}}} : undefined;
+  const sc = (extra) => s ? Object.assign({}, s, extra || {}) : (extra || undefined);
+  return [
+    C(excelSerial(a.ts), {z:'dd/mm/yyyy hh:mm', s:sc()}),
+    C(a.auditor, {s:sc()}), C(a.sku || a.codigo, {s:sc()}), {t:'s', v:String(a.barras || ''), s:sc()}, C(a.desc, {s:sc()}),
+    C(a.reg, {z:'#,##0.00', s:sc()}), C(a.ofr, {z:'#,##0.00', s:sc()}) || {t:'s', v:'—', s:sc({alignment:{horizontal:'right'}})},
+    C(a.desconto, {z:'0.0%', s:sc()}), C(a.sistema, {z:'#,##0.00', s:sc({font:{bold:true}})}), C(a.etiqueta, {z:'#,##0.00', s:sc()}),
+    C(a.dif, {z:'+#,##0.00;-#,##0.00;0.00', s:sc()}),
+    C(a.status === 'OK' ? 'OK' : ST[a.status] ? ST[a.status].n + '. ' + ST[a.status].label : a.status, {s:sc(a.status !== 'OK' ? {font:{bold:true}} : null)}),
+    C(a.obs, {s:sc()})
+  ];
+}
+function alertSort(a, b){ const d = (ST[a.status] ? ST[a.status].n : 9) - (ST[b.status] ? ST[b.status].n : 9); if (d) return d; return Math.abs(b.dif || 0) - Math.abs(a.dif || 0); }
+function buildWorkbook(list){
+  const wb = XLSX.utils.book_new();
+  const sorted = list.slice().sort((a, b) => a.ts - b.ts);
+  const hdr = AUD_H.map(h => C(h, {s:HDR}));
+  const r1 = [hdr].concat(sorted.map(audRow));
+  XLSX.utils.book_append_sheet(wb, sheet(r1, AUD_W, 'A1:M' + r1.length), 'Auditoria');
+  const al = list.filter(a => a.status !== 'OK').sort(alertSort);
+  const r2_ = [hdr].concat(al.map(audRow));
+  XLSX.utils.book_append_sheet(wb, sheet(r2_, AUD_W, 'A1:M' + Math.max(r2_.length, 1)), 'Alertas');
+  // Resumo
+  const skus = new Set(list.map(a => a.sku || ('#' + a.codigo)));
+  const ofSkus = new Set(list.filter(a => a.ofr > 0).map(a => a.sku));
+  const ok = list.filter(a => a.status === 'OK').length;
+  const de = $('#fde').value, ate = $('#fate').value;
+  const R = [];
+  R.push([C('Resumo da auditoria de preços · Casa Teruya', {s:TITLE})]);
+  R.push([C('Período'), C(de || ate ? (brDate(de) || 'início') + ' a ' + (brDate(ate) || 'hoje') : 'Todos os registros')]);
+  R.push([C('Gerado em'), C(brDateTime(Date.now()))]);
+  R.push([C('Base 8004'), C(BASE ? BASE.meta.arquivo + ' · ' + brDateTime(BASE.meta.em) : '—')]);
+  R.push([]);
+  R.push([C('Indicador', {s:HDR}), C('Valor', {s:HDR})]);
+  R.push([C('Itens auditados'), C(list.length)]);
+  R.push([C('SKUs distintos'), C(skus.size)]);
+  R.push([C('SKUs com oferta ativa'), C(ofSkus.size)]);
+  R.push([C('Conformidade (%)'), C(list.length ? ok / list.length : null, {z:'0.0%', s:BOLD})]);
+  R.push([]);
+  R.push([C('Situação', {s:HDR}), C('Quantidade', {s:HDR})]);
+  ['ABAIXO','ACIMA','OFERTA','SEM','NAOCAD'].forEach(k => R.push([C(ST[k].n + '. ' + ST[k].label, {s:{fill:{patternType:'solid', fgColor:{rgb:ST[k].fill}}}}), C(list.filter(a => a.status === k).length)]));
+  R.push([C('OK (conforme)'), C(ok)]);
+  R.push([]);
+  R.push([C('Por auditor', {s:SUB})]);
+  R.push(['Auditor','Itens','Conformes','Alertas','Conformidade'].map(h => C(h, {s:HDR})));
+  const byA = {};
+  list.forEach(a => { const k = a.auditor || '—'; byA[k] = byA[k] || {n:0, ok:0}; byA[k].n++; if (a.status === 'OK') byA[k].ok++; });
+  Object.keys(byA).sort().forEach(k => R.push([C(k), C(byA[k].n), C(byA[k].ok), C(byA[k].n - byA[k].ok), C(byA[k].ok / byA[k].n, {z:'0.0%'})]));
+  R.push([]);
+  R.push([C('Top 10 alertas mais críticos', {s:SUB})]);
+  R.push(['#','SKU','Descrição','Preço Sistema','Preço Etiqueta','Diferença','Status','Auditor','Data/Hora'].map(h => C(h, {s:HDR})));
+  al.slice(0, 10).forEach((a, i) => { const s = {fill:{patternType:'solid', fgColor:{rgb:ST[a.status].fill}}}; R.push([C(i + 1, {s}), C(a.sku || a.codigo, {s}), C(a.desc, {s}), C(a.sistema, {z:'#,##0.00', s}), C(a.etiqueta, {z:'#,##0.00', s}), C(a.dif, {z:'+#,##0.00;-#,##0.00;0.00', s}), C(ST[a.status].n + '. ' + ST[a.status].label, {s}), C(a.auditor, {s}), C(excelSerial(a.ts), {z:'dd/mm/yyyy hh:mm', s})]); });
+  if (!al.length) R.push([C('Nenhum alerta no período.')]);
+  XLSX.utils.book_append_sheet(wb, sheet(R, [34,14,40,14,14,12,30,16,16]), 'Resumo');
+  return wb;
+}
+$('#baixar').addEventListener('click', async () => {
+  const msg = $('#dlmsg');
+  const list = filtered();
+  if (!list.length) { msg.textContent = 'Não há itens no filtro atual para baixar.'; return; }
+  if (typeof XLSX === 'undefined') { msg.textContent = 'O gerador de planilha não carregou. Recarregue a página.'; return; }
+  const wb = buildWorkbook(list);
+  const name = 'Itens auditados ' + today() + '.xlsx';
+  const buf = XLSX.write(wb, {type:'array', bookType:'xlsx'});
+  if (downloads) {
+    try { await downloads.save({filename:name, data:buf}); msg.textContent = 'Planilha salva: ' + name + ' (' + list.length + ' itens).'; }
+    catch (e) { msg.textContent = e && e.code === 'declined' ? 'Download cancelado.' : 'Não foi possível salvar a planilha aqui. Tente pelo navegador do computador.'; }
+  } else if (!window.claude) {
+    XLSX.writeFile(wb, name); msg.textContent = 'Planilha gerada: ' + name + '.';
+  } else { msg.textContent = 'Download indisponível nesta visualização. Abra a página no navegador.'; }
+});
+
+/* ---------- relatório 8004: leitura e mapeamento ---------- */
+const FIELDS = [
+  {k:'sku',  canon:'COD_PRODUTO',        label:'SKU (COD_PRODUTO)',            req:true,  syn:['CODIGO','COD_PROD','CODPRODUTO','SKU','CODIGO_PRODUTO','COD','COD_ITEM','CODIGO_INTERNO','CD_PRODUTO','PRODUTO']},
+  {k:'desc', canon:'DESCRICAO',          label:'Descrição (DESCRICAO)',         req:true,  syn:['DESCRICAO_PRODUTO','DESC','NOME','NOME_PRODUTO','DESCRICAO_DO_PRODUTO','DS_PRODUTO']},
+  {k:'bar',  canon:'COD_BARRAS',         label:'Código de barras (COD_BARRAS)', req:true,  syn:['CODIGO_BARRAS','CODIGO_DE_BARRAS','EAN','GTIN','BARRAS','CODBARRAS','EAN13','COD_EAN','CD_BARRAS']},
+  {k:'reg',  canon:'PRECO_REGULAR',      label:'Preço regular (PRECO_REGULAR)', req:true,  syn:['PRECO','PRECO_VENDA','PRECO_NORMAL','VALOR','VALOR_VENDA','PR_VENDA','PRECO_VAREJO','VL_VENDA']},
+  {k:'ofr',  canon:'PRECO_OFERTA',       label:'Preço oferta (PRECO_OFERTA)',   req:true,  syn:['OFERTA','PRECO_PROMOCIONAL','PROMOCAO','PRECO_PROMOCAO','VALOR_OFERTA','PR_OFERTA','VL_OFERTA']},
+  {k:'ini',  canon:'DATA_INICIO_OFERTA', label:'Início da oferta (opcional)',   req:false, syn:['INICIO_OFERTA','DT_INICIO','DATA_INICIO','INICIO','DT_INI_OFERTA','DT_INICIO_OFERTA']},
+  {k:'fim',  canon:'DATA_FIM_OFERTA',    label:'Fim da oferta (opcional)',      req:false, syn:['FIM_OFERTA','DT_FIM','DATA_FIM','FIM','VALIDADE_OFERTA','DT_FIM_OFERTA']}
+];
+const normH = h => String(h == null ? '' : h).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().trim().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+const STOCK = /ESTOQUE|SALDO|QTD|QUANT|ESTQ/;
+let PARSE = null; // {name, grid, hRow, cols, map:{k:{col,state}}, confirmed}
+
+const drop = $('#drop');
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) readFile(f); });
+$('#arquivo').addEventListener('change', e => { const f = e.target.files[0]; if (f) readFile(f); e.target.value = ''; });
+
+function readFile(f){
+  $('#arqnome').textContent = f.name + ' · lendo…';
+  if (typeof XLSX === 'undefined') { $('#arqnome').textContent = 'O leitor de planilhas não carregou. Recarregue a página.'; return; }
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      const wb = XLSX.read(new Uint8Array(fr.result), {type:'array', cellDates:true, raw:false, codepage:1252});
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const grid = XLSX.utils.sheet_to_json(ws, {header:1, raw:true, defval:'', blankrows:true});
+      analyse(f.name, grid);
+      $('#arqnome').textContent = f.name + ' · ' + (grid.length).toLocaleString('pt-BR') + ' linhas na planilha';
+    } catch (err) {
+      $('#arqnome').textContent = 'Não consegui ler ' + f.name + '. Confira se é o 8004 em .xls, .xlsx ou .csv.';
+    }
+  };
+  fr.readAsArrayBuffer(f);
+}
+function analyse(name, grid){
+  const allSyn = new Set(); FIELDS.forEach(f => { allSyn.add(f.canon); f.syn.forEach(s => allSyn.add(s)); });
+  let hRow = 0, best = -1;
+  for (let i = 0; i < Math.min(grid.length, 30); i++) {
+    const sc = (grid[i] || []).filter(c => allSyn.has(normH(c))).length;
+    if (sc > best) { best = sc; hRow = i; }
+  }
+  const head = grid[hRow] || [];
+  const cols = head.map((h, i) => ({i, name: String(h || '').trim() || ('Coluna ' + XLSX.utils.encode_col(i)), n: normH(h), stock: STOCK.test(normH(h))}));
+  const used = new Set(), map = {};
+  FIELDS.forEach(f => { const c = cols.find(c => c.n === f.canon && !used.has(c.i)); if (c) { map[f.k] = {col:c.i, state:'ok'}; used.add(c.i); } });
+  FIELDS.forEach(f => { if (map[f.k]) return; const c = cols.find(c => !c.stock && !used.has(c.i) && f.syn.includes(c.n)); if (c) { map[f.k] = {col:c.i, state:'conf'}; used.add(c.i); } else map[f.k] = {col:-1, state: f.req ? 'miss' : 'opt'}; });
+  PARSE = {name, grid, hRow, cols, map, confirmed:false};
+  renderMap();
+}
+function renderMap(){
+  const P = PARSE; $('#mappanel').hidden = false;
+  const ign = P.cols.filter(c => c.stock).map(c => c.name);
+  $('#mapinfo').textContent = 'Cabeçalho encontrado na linha ' + (P.hRow + 1) + ' de ' + P.name + '.' + (ign.length ? ' Ignorando colunas de estoque: ' + ign.join(', ') + '.' : '');
+  const tb = $('#maptb'); tb.innerHTML = '';
+  FIELDS.forEach(f => {
+    const m = P.map[f.k];
+    const tr = document.createElement('tr');
+    const opts = '<option value="-1">(nenhuma)</option>' + P.cols.filter(c => !c.stock).map(c => '<option value="' + c.i + '"' + (c.i === m.col ? ' selected' : '') + '>' + esc(XLSX.utils.encode_col(c.i) + ' · ' + c.name) + '</option>').join('');
+    const chip = m.state === 'ok' ? '<span class="chip ok">Nome esperado</span>'
+      : m.state === 'conf' ? '<span class="chip conf">Confirme</span>'
+      : m.state === 'miss' ? '<span class="chip miss">' + (f.k === 'ofr' ? 'Não encontrada · confirme' : 'Escolha a coluna') + '</span>'
+      : '<span class="chip opt">Não usada</span>';
+    tr.innerHTML = '<td><b>' + esc(f.label) + '</b></td><td><select class="in" id="map-' + f.k + '" aria-label="Coluna para ' + esc(f.label) + '">' + opts + '</select></td><td>' + chip + '</td>';
+    tr.querySelector('select').addEventListener('change', e => {
+      const v = +e.target.value;
+      P.map[f.k] = {col:v, state: v < 0 ? (f.req ? 'miss' : 'opt') : (P.cols.find(c => c.i === v).n === f.canon ? 'ok' : 'conf')};
+      P.confirmed = false; renderMap();
+    });
+    tb.appendChild(tr);
+  });
+  // prévia
+  const pv = $('#prevtb'); pv.innerHTML = '';
+  const g = (r, k) => P.map[k].col >= 0 ? r[P.map[k].col] : '';
+  P.grid.slice(P.hRow + 1).filter(r => cellText(g(r, 'sku'))).slice(0, 5).forEach(r => {
+    const o = parsePrice(g(r, 'ofr'));
+    pv.insertAdjacentHTML('beforeend', '<tr><td class="cod">' + esc(cellText(g(r,'sku'))) + '</td><td class="cod">' + esc(barText(g(r,'bar'))) + '</td><td>' + esc(cellText(g(r,'desc'))) + '</td><td class="num">' + money(parsePrice(g(r,'reg'))) + '</td><td class="num">' + (o > 0 ? money(o) : '—') + '</td><td>' + esc(brDate(parseDate(g(r,'ini')))) + '</td><td>' + esc(brDate(parseDate(g(r,'fim')))) + '</td></tr>');
+  });
+  // confirmação
+  const needConf = FIELDS.some(f => P.map[f.k].state === 'conf' || (f.k === 'ofr' && P.map[f.k].state === 'miss'));
+  const missing = FIELDS.filter(f => f.req && f.k !== 'ofr' && P.map[f.k].col < 0);
+  const box = $('#confbox');
+  if (missing.length) box.innerHTML = '<div class="note err">Escolha a coluna de: ' + esc(missing.map(f => f.label).join(', ')) + '.</div>';
+  else if (needConf) {
+    box.innerHTML = '<div class="note"><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="confcheck"' + (P.confirmed ? ' checked' : '') + '> <span>Alguma coluna não tem o nome esperado. Conferi a prévia acima e as colunas estão certas.' + (P.map.ofr.col < 0 ? ' Sem coluna de oferta, todos os itens ficam sem oferta.' : '') + '</span></label></div>';
+    $('#confcheck').addEventListener('change', e => { P.confirmed = e.target.checked; updProc(); });
+  } else box.innerHTML = '<div class="note ok">Todas as colunas com o nome esperado.</div>';
+  P.needConf = needConf; P.missing = missing.length;
+  updProc();
+}
+function updProc(){ const P = PARSE; $('#processar').disabled = !P || P.missing > 0 || (P.needConf && !P.confirmed); }
+
+$('#processar').addEventListener('click', async () => {
+  const P = PARSE; const btn = $('#processar'), msg = $('#procmsg');
+  const g = (r, k) => P.map[k].col >= 0 ? r[P.map[k].col] : '';
+  const bySku = new Map(); let linhas = 0, difPreco = 0, semPreco = 0;
+  P.grid.slice(P.hRow + 1).forEach(r => {
+    const sku = cellText(g(r, 'sku')); if (!sku) return;
+    linhas++;
+    const k = normCode(sku); const bar = barText(g(r, 'bar'));
+    const reg = parsePrice(g(r, 'reg')), ofr = parsePrice(g(r, 'ofr'));
+    let row = bySku.get(k);
+    if (!row) { row = [sku, cellText(g(r, 'desc')), [], reg, ofr > 0 ? ofr : null, parseDate(g(r, 'ini')), parseDate(g(r, 'fim'))]; bySku.set(k, row); if (reg == null) semPreco++; }
+    else if (reg !== row[3] || ((ofr > 0 ? ofr : null) !== row[4])) difPreco++;
+    if (bar && !row[2].includes(bar)) row[2].push(bar);
+  });
+  const rows = Array.from(bySku.values());
+  const barSet = new Map(); rows.forEach(r => r[2].forEach(b => { const k = normCode(b); barSet.set(k, (barSet.get(k) || 0) + 1); }));
+  const multi = Array.from(barSet.values()).filter(n => n > 1).length;
+  const avisos = [];
+  if (semPreco) avisos.push(semPreco + ' SKUs sem preço regular');
+  if (difPreco) avisos.push(difPreco + ' linhas com preço diferente da 1ª linha do mesmo SKU (usei a 1ª)');
+  if (multi) avisos.push(multi + ' códigos de barras em mais de um SKU');
+  const colunas = {}; FIELDS.forEach(f => { if (P.map[f.k].col >= 0) colunas[f.canon] = P.cols.find(c => c.i === P.map[f.k].col).name; });
+  const meta = {arquivo:P.name, em:Date.now(), por:auditorIn.value.trim() || '', linhas, skus:rows.length, barras:barSet.size, colunas, avisos};
+  if (!rows.length) { msg.textContent = 'Nenhuma linha com SKU encontrada.'; return; }
+  btn.disabled = true;
+  if (!db) { localMode = true; baseVerLoaded = 'local'; buildIndex(meta, rows); msg.textContent = 'Base pronta neste aparelho.'; afterLoad(); return; }
+  try {
+    const ver = Date.now().toString(36);
+    const chunks = []; let cur = [], size = 0;
+    rows.forEach(r => { const s = JSON.stringify(r).length + 1; if (size + s > 180000 && cur.length) { chunks.push(cur); cur = []; size = 0; } cur.push(r); size += s; });
+    if (cur.length) chunks.push(cur);
+    for (let i = 0; i < chunks.length; i++) { msg.textContent = 'Salvando para a equipe… parte ' + (i + 1) + ' de ' + chunks.length; await db.doc('base_partes/' + ver + '-' + i).set({r: chunks[i]}); }
+    const old = await db.doc('base/atual').get();
+    meta.ver = ver; meta.partes = chunks.length;
+    baseVerLoaded = ver; buildIndex(meta, rows);
+    await db.doc('base/atual').set(meta);
+    if (old.exists) { const o = old.data(); for (let i = 0; i < (o.partes || 0); i++) { try { await db.doc('base_partes/' + o.ver + '-' + i).delete(); } catch(e){} } }
+    msg.textContent = 'Base salva para a equipe: ' + rows.length.toLocaleString('pt-BR') + ' SKUs.';
+    afterLoad();
+  } catch (e) {
+    btn.disabled = false;
+    msg.textContent = e && e.code === 'quota_exceeded' ? 'Espaço da base cheio. Exclua registros antigos de auditoria e tente de novo.' : 'Não consegui salvar a base para a equipe. Confira a conexão e tente de novo.';
+  }
+});
+function afterLoad(){ emptyConsulta(); $('#mappanel').hidden = true; $('#arqnome').textContent = 'Nenhum arquivo escolhido'; renderBaseInfo(); }
+
+/* ---------- conexão com a base compartilhada ---------- */
+async function loadBaseVersion(meta){
+  if (!meta || meta.ver === baseVerLoaded) return;
+  $('#basetxt').textContent = 'Baixando a base 8004…';
+  try {
+    const parts = await Promise.all(Array.from({length: meta.partes}, (_, i) => db.doc('base_partes/' + meta.ver + '-' + i).get()));
+    if (parts.some(p => !p.exists)) throw new Error('incompleta');
+    const rows = []; parts.forEach(p => (p.data().r || []).forEach(r => rows.push(r)));
+    baseVerLoaded = meta.ver; buildIndex(meta, rows);
+    if (!resBody) emptyConsulta();
+  } catch (e) { $('#basedot').className = 'dot warn'; $('#basetxt').textContent = 'Não consegui baixar a base 8004. Recarregue a página.'; }
+}
+(async function init(){
+  const timer = setTimeout(() => { if (!db) startLocal(); }, 10000);
+  const [d, u, dl] = await Promise.all([use('db'), use('user'), use('downloads')]);
+  clearTimeout(timer);
+  downloads = dl; userApi = u;
+  if (u) { try { uid = await u.id(); } catch(e){} }
+  if (!d) { startLocal(); return; }
+  db = d;
+  let gotBase = false;
+  const bt = setTimeout(() => { if (!gotBase) { $('#basedot').className = 'dot warn'; $('#basetxt').textContent = 'A base da equipe está demorando para responder…'; } }, 10000);
+  db.doc('base/atual').onSnapshot(s => {
+    if (!s.metadata.fromCache) { gotBase = true; clearTimeout(bt); }
+    if (s.exists) loadBaseVersion(s.data()); else if (!s.metadata.fromCache) { BASE = null; renderBaseInfo(); emptyConsulta(); }
+  }, () => { clearTimeout(bt); $('#basedot').className = 'dot warn'; $('#basetxt').textContent = 'Sem acesso à base da equipe nesta visualização.'; });
+  db.collection('auditorias').onSnapshot(s => {
+    audits = s.docs.map(x => Object.assign({_id: x.id}, x.data())).sort((a, b) => b.ts - a.ts);
+    renderAudits();
+  }, () => {});
+})();
+function startLocal(){
+  if (db || localMode) return;
+  localMode = true;
+  try { audits = JSON.parse(ls.get('ct_audits_local') || '[]'); } catch(e){ audits = []; }
+  renderBaseInfo(); renderAudits();
+}
+})();
+</script>
+
+</body></html>
