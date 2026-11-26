@@ -1,10 +1,24 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#002F1B">
 <title>Auditoria de Preços Casa Teruya</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<script>
+/* =========================================================
+   CONFIGURAÇÃO DO SUPABASE
+   Apenas a URL do projeto e a chave publishable (nunca use
+   a chave secret no frontend).
+   ========================================================= */
+window.CT_CONFIG = {
+  SUPABASE_URL: 'https://eadsyqlpyrodwgnalamh.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_RF-OxSYHGrr8Ag_lwjYsUA__R1dYf_B'
+};
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;900&display=swap">
 <style>
-/* Layout: faixa verde da marca no topo, abas em seta, uma coluna de trabalho larga; tabelas viram cartões no celular */
 :root{
   --bg:#F2EFED; --surface:#FFFFFF; --ink:#212121; --muted:#5C5A57; --line:#DDD6D1;
   --brand:#002F1B; --brand-ink:#FFFFFF; --red:#BD0000; --orange:#FF8A0D; --link:#BD0000;
@@ -28,19 +42,10 @@
   --s-naocad:#F2A0B5; --t-naocad:#3A1A24;
   --s-ok:#7FD3A0; --t-ok:#143022;
   color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0B1711; --surface:#12231A; --ink:#F2EFED; --muted:#B4ADA7; --line:#27392F;
-  --brand:#002F1B; --brand-ink:#FFFFFF; --red:#F46262; --orange:#FF8A0D; --link:#F46262;
-  --field:#0E1D15; --hover:#172C21;
-  --s-abaixo:#F46262; --t-abaixo:#3A1616;
-  --s-acima:#EAA363; --t-acima:#3A2414;
-  --s-oferta:#FEBD63; --t-oferta:#352A12;
-  --s-sem:#C9C4BF; --t-sem:#26302B;
-  --s-naocad:#F2A0B5; --t-naocad:#3A1A24;
-  --s-ok:#7FD3A0; --t-ok:#143022;
-  color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45}
+[hidden]{display:none!important}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header.top{background:var(--brand);color:var(--brand-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
 header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-block:14px}
@@ -48,7 +53,7 @@ header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;pa
 .brand svg{width:42px;height:auto;flex:none}
 .brand h1{margin:0;font-size:1.15rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}
 .brand small{display:block;font-weight:400;text-transform:none;letter-spacing:0;opacity:.8;font-size:.8rem}
-.auditor{margin-left:auto;display:flex;align-items:center;gap:8px}
+.auditor{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .auditor label{font-size:.8rem;opacity:.85}
 .auditor input{width:170px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:4px;padding:7px 9px;font:inherit}
 .auditor input::placeholder{color:rgba(255,255,255,.6)}
@@ -71,7 +76,7 @@ section.view{display:grid;gap:16px}
 .field{display:grid;gap:4px;min-width:0}
 .field label{font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 input,select,button{font:inherit}
-input[type=text],input[type=search],input[type=date],select,.in{background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-width:0}
+input[type=text],input[type=password],input[type=search],input[type=date],select,.in{background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-width:0}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
 #codigo{font-size:1.15rem;padding:12px 14px;flex:1 1 280px;font-variant-numeric:tabular-nums;letter-spacing:.03em}
 .btn{border:0;border-radius:4px;padding:9px 16px;font-weight:700;cursor:pointer;background:var(--brand);color:#fff}
@@ -97,8 +102,8 @@ td.cod{font-variant-numeric:tabular-nums;word-break:break-all;min-width:120px}
 .aud .obs{grid-column:1/-1}
 .aud .act{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:space-between}
 .aud .sys{font-size:.78rem;color:var(--muted)}
-.aud .msg{font-size:.8rem}
-tr.done td{opacity:.6}
+.aud .msg{font-size:.8rem;grid-column:1/-1}
+tr.done td{opacity:.65}
 tr.done td.audcell{opacity:1}
 .pill{display:inline-block;font-weight:700;font-size:.76rem;padding:3px 8px;border-radius:3px;white-space:nowrap}
 .st-ABAIXO{background:var(--t-abaixo);color:var(--s-abaixo)}
@@ -121,7 +126,7 @@ tr.al-NAOCAD td:first-child{box-shadow:inset 4px 0 var(--s-naocad)}
 .map td,.map th{vertical-align:middle}
 .chip{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:3px}
 .chip.ok{background:var(--t-ok);color:var(--s-ok)} .chip.conf{background:var(--t-oferta);color:var(--s-oferta)} .chip.miss{background:var(--t-abaixo);color:var(--s-abaixo)} .chip.opt{background:var(--t-sem);color:var(--s-sem)}
-.drop{border:2px dashed var(--line);border-radius:6px;padding:22px;display:grid;gap:8px;justify-items:start}
+.drop{border:2px dashed var(--line);border-radius:6px;padding:22px;display:grid;gap:8px;justify-items:start;cursor:pointer}
 .drop.over{border-color:var(--orange);background:var(--hover)}
 .note{font-size:.85rem;padding:10px 12px;border-radius:4px;background:var(--t-oferta);color:var(--s-oferta)}
 .note.ok{background:var(--t-ok);color:var(--s-ok)}
@@ -130,7 +135,6 @@ tr.al-NAOCAD td:first-child{box-shadow:inset 4px 0 var(--s-naocad)}
 .kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
 .del{background:none;border:1px solid var(--line);color:var(--muted);border-radius:3px;font-size:.75rem;padding:2px 7px;cursor:pointer}
 .del.arm{border-color:var(--red);color:var(--red)}
-.arrowhead{display:inline-block;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid var(--orange);margin-right:6px}
 @media (max-width:760px){
   .auditor{margin-left:0;width:100%}
   .auditor input{flex:1}
@@ -146,9 +150,39 @@ tr.al-NAOCAD td:first-child{box-shadow:inset 4px 0 var(--s-naocad)}
   table.res td[colspan]::before{display:none}
   .aud{min-width:0}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
+.gate .panel{width:100%;max-width:420px;display:grid;gap:12px}
+.gate .field input{width:100%}
+.gate h2{font-size:1.2rem}
+.sair{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:4px;padding:6px 10px;font:inherit;font-size:.8rem;cursor:pointer}
 </style>
+</head>
+<body>
 
+<div class="gate" id="gate-config" hidden>
+  <form class="panel" id="fconfig" autocomplete="off">
+    <h2>Conectar ao Supabase</h2>
+    <p class="hint">Informe a URL do projeto e a chave publishable.</p>
+    <div class="field"><label for="cfg-url">URL do projeto</label><input id="cfg-url" type="text" placeholder="https://xxxx.supabase.co"></div>
+    <div class="field"><label for="cfg-key">Chave publishable / anon</label><input id="cfg-key" type="text" placeholder="sb_publishable_..."></div>
+    <button class="btn red big" type="submit">Conectar</button>
+    <p class="hint" id="cfg-msg"></p>
+  </form>
+</div>
+
+<div class="gate" id="gate-login" hidden>
+  <form class="panel" id="flogin">
+    <h2>Entrar na auditoria</h2>
+    <p class="hint">Use o e-mail e a senha cadastrados no Supabase para a equipe.</p>
+    <div class="field"><label for="lg-email">E-mail</label><input id="lg-email" type="text" inputmode="email" autocomplete="username"></div>
+    <div class="field"><label for="lg-senha">Senha</label><input id="lg-senha" type="password" autocomplete="current-password"></div>
+    <button class="btn red big" type="submit">Entrar</button>
+    <p class="hint" id="lg-msg"></p>
+    <button class="btn ghost" type="button" id="cfg-reset">Trocar projeto do Supabase</button>
+  </form>
+</div>
+
+<div id="app" hidden>
 <header class="top">
   <div class="wrap">
     <div class="brand">
@@ -158,6 +192,7 @@ tr.al-NAOCAD td:first-child{box-shadow:inset 4px 0 var(--s-naocad)}
     <div class="auditor">
       <label for="auditor">Auditor</label>
       <input id="auditor" type="text" placeholder="Seu nome" autocomplete="name">
+      <button class="sair" type="button" id="sair">Sair</button>
     </div>
   </div>
 </header>
@@ -171,7 +206,6 @@ tr.al-NAOCAD td:first-child{box-shadow:inset 4px 0 var(--s-naocad)}
   </nav>
 
   <main>
-    <!-- CONSULTA -->
     <section class="view" id="v-consulta">
       <div class="panel">
         <form id="fconsulta" class="row" autocomplete="off">
@@ -187,7 +221,6 @@ tr.al-NAOCAD td:first-child{box-shadow:inset 4px 0 var(--s-naocad)}
       <div id="resarea"></div>
     </section>
 
-    <!-- ITENS AUDITADOS -->
     <section class="view" id="v-auditados" hidden>
       <div class="panel">
         <div class="row">
@@ -200,13 +233,12 @@ tr.al-NAOCAD td:first-child{box-shadow:inset 4px 0 var(--s-naocad)}
           <button class="btn ghost" type="button" id="ftudo">Tudo</button>
           <button class="btn red" type="button" id="baixar">Baixar planilha</button>
         </div>
-        <p class="hint" id="dlmsg" style="margin-top:8px">A planilha sai com as abas Auditoria, Alertas e Resumo, já com filtros e cores, usando o filtro desta tela.</p>
+        <p class="hint" id="dlmsg" style="margin-top:8px">A planilha sai com as abas Auditoria, Alertas e Resumo usando o filtro desta tela.</p>
       </div>
       <div class="stats" id="stats"></div>
       <div id="audarea"></div>
     </section>
 
-    <!-- RELATÓRIO -->
     <section class="view" id="v-relatorio" hidden>
       <div class="panel">
         <h2>Base atual</h2>
@@ -214,7 +246,7 @@ tr.al-NAOCAD td:first-child{box-shadow:inset 4px 0 var(--s-naocad)}
       </div>
       <div class="panel">
         <h2>Carregar o relatório 8004</h2>
-        <p class="hint">Arquivo .xls, .xlsx ou .csv. Colunas de estoque e saldo são ignoradas. Depois de processada, a base fica salva para toda a equipe, inclusive no celular.</p>
+        <p class="hint">Arquivo .xls, .xlsx ou .csv. Depois de processada, a base fica salva para toda a equipe.</p>
         <label class="drop" id="drop" for="arquivo" style="margin-top:12px">
           <strong>Arraste o 8004.xls aqui ou toque para escolher</strong>
           <span class="hint" id="arqnome">Nenhum arquivo escolhido</span>
@@ -236,26 +268,24 @@ tr.al-NAOCAD td:first-child{box-shadow:inset 4px 0 var(--s-naocad)}
     </section>
   </main>
 </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 (function(){
 "use strict";
-/* ---------- utilidades ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r2 = n => Math.round(n * 100) / 100;
 const money = n => n == null || isNaN(n) ? '' : n.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
-const pct = n => n == null ? '' : (n * 100).toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1}) + '%';
 const pad = n => String(n).padStart(2, '0');
 const isoDay = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const today = () => isoDay(new Date());
 const brDate = iso => iso ? iso.split('-').reverse().join('/') : '';
 const brDateTime = ms => { const d = new Date(ms); return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
-const ls = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
-const use = n => (window.claude && typeof window.claude.use === 'function') ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+const ls = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }, del(k){ try { localStorage.removeItem(k); } catch(e){} } };
 
-/* Código: só dígitos (ou alfanumérico p/ SKU), sem zeros à esquerda */
 function normCode(raw){
   let s = String(raw == null ? '' : raw).toUpperCase().replace(/[^0-9A-Z]/g, '');
   const t = s.replace(/^0+/, '');
@@ -267,9 +297,16 @@ function cellText(v){
   if (typeof v === 'number') return Number.isInteger(v) ? String(v) : String(v);
   return String(v).trim();
 }
+function gtinOk(s){
+  if (!/^\d{8,14}$/.test(s)) return false;
+  const d = s.split('').map(Number), c = d.pop(); let sum = 0;
+  d.reverse().forEach((x, i) => { sum += x * (i % 2 === 0 ? 3 : 1); });
+  return (10 - sum % 10) % 10 === c;
+}
 function barText(v){
-  if (typeof v === 'number') return Math.round(v).toLocaleString('fullwide', {useGrouping:false});
-  return cellText(v).replace(/[\s.]/g, '');
+  let s = typeof v === 'number' ? Math.round(v).toLocaleString('fullwide', {useGrouping:false}) : cellText(v).replace(/[\s.]/g, '');
+  if (/^\d{11}$/.test(s) && gtinOk('0' + s)) s = '0' + s;
+  return s;
 }
 function parsePrice(v){
   if (v == null || v === '') return null;
@@ -291,7 +328,6 @@ function parseDate(v){
   return m ? m[1] + '-' + m[2] + '-' + m[3] : '';
 }
 
-/* ---------- situações ---------- */
 const ST = {
   ABAIXO: {n:1, label:'Etiqueta abaixo do sistema', fill:'F8C9C9'},
   ACIMA:  {n:2, label:'Etiqueta acima do sistema',  fill:'FDDCC6'},
@@ -303,18 +339,15 @@ const ST = {
 const ST_KEYS = ['ABAIXO','ACIMA','OFERTA','SEM','NAOCAD','OK'];
 (function(){ const sel = $('#fsit'); ST_KEYS.forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = (ST[k].n < 9 ? ST[k].n + '. ' : '') + ST[k].label; sel.appendChild(o); }); })();
 
-/* ---------- estado ---------- */
-let db = null, userApi = null, uid = null, downloads = null;
-let BASE = null;            // {meta, rows, bySku, byBar}
-let baseVerLoaded = null;
-let audits = [];            // registros
-let localMode = false;
+let sb = null, uid = null, channel = null;
+let BASE = null;
+let audits = [];
+let statFilter = '';
 
 const auditorIn = $('#auditor');
 auditorIn.value = ls.get('ct_auditor') || '';
 auditorIn.addEventListener('input', () => { ls.set('ct_auditor', auditorIn.value.trim()); auditorIn.classList.remove('erro'); });
 
-/* ---------- abas ---------- */
 const VIEWS = ['consulta','auditados','relatorio'];
 function route(){
   const h = location.hash.replace('#','');
@@ -327,13 +360,12 @@ function route(){
 window.addEventListener('hashchange', route);
 route();
 
-/* ---------- base: índice ---------- */
 function offerOf(row){
   const ofr = row[4], ini = row[5], fim = row[6];
-  if (!(ofr > 0)) return {ativa:false, valor:null, fora:false};
+  if (!(ofr > 0)) return {ativa:false, valor:null, fora:false, maior:false};
   const t = today();
   const vig = (!ini || ini <= t) && (!fim || fim >= t);
-  return {ativa:vig, valor: vig ? ofr : null, fora:!vig};
+  return {ativa:vig, valor: vig ? ofr : null, fora:!vig, maior: vig && row[3] > 0 && ofr >= row[3]};
 }
 function buildIndex(meta, rows){
   const bySku = new Map(), byBar = new Map();
@@ -343,31 +375,28 @@ function buildIndex(meta, rows){
   });
   BASE = {meta, rows, bySku, byBar};
   renderBaseInfo();
+  if (!resTable) emptyConsulta();
 }
 function renderBaseInfo(){
   const dot = $('#basedot'), txt = $('#basetxt');
-  if (!BASE) {
+  if (!BASE || !BASE.rows || !BASE.rows.length) {
     dot.className = 'dot warn';
-    txt.textContent = localMode ? 'Nenhuma base carregada neste aparelho. Carregue o 8004 na aba Relatório.' : 'Nenhuma base carregada ainda. Carregue o 8004 na aba Relatório.';
+    txt.textContent = 'Nenhuma base carregada ainda. Carregue o 8004 na aba Relatório.';
     $('#basekv').innerHTML = '<dt>Situação</dt><dd>Nenhuma base carregada ainda.</dd>';
     return;
   }
-  const m = BASE.meta;
+  const m = BASE.meta || {};
   dot.className = 'dot on';
-  txt.textContent = 'Base 8004: ' + m.skus.toLocaleString('pt-BR') + ' SKUs · ' + (m.em ? brDateTime(m.em) : '') + (m.por ? ' · por ' + m.por : '') + (localMode ? ' · só neste aparelho' : '');
+  txt.textContent = 'Base 8004: ' + (m.skus || BASE.rows.length).toLocaleString('pt-BR') + ' SKUs · ' + (m.em ? brDateTime(m.em) : '') + (m.por ? ' · por ' + m.por : '');
   $('#basekv').innerHTML =
-    '<dt>Arquivo</dt><dd>' + esc(m.arquivo) + '</dd>' +
-    '<dt>Carregado em</dt><dd>' + esc(m.em ? brDateTime(m.em) : '') + '</dd>' +
+    '<dt>Arquivo</dt><dd>' + esc(m.arquivo || '—') + '</dd>' +
+    '<dt>Carregado em</dt><dd>' + esc(m.em ? brDateTime(m.em) : '—') + '</dd>' +
     '<dt>Por</dt><dd>' + esc(m.por || '—') + '</dd>' +
     '<dt>Linhas lidas</dt><dd>' + (m.linhas || 0).toLocaleString('pt-BR') + '</dd>' +
-    '<dt>SKUs</dt><dd>' + (m.skus || 0).toLocaleString('pt-BR') + '</dd>' +
-    '<dt>Códigos de barras</dt><dd>' + (m.barras || 0).toLocaleString('pt-BR') + '</dd>' +
-    '<dt>Colunas usadas</dt><dd>' + esc(Object.entries(m.colunas || {}).map(([k,v]) => k + ' ← ' + v).join(' · ')) + '</dd>' +
-    (m.avisos && m.avisos.length ? '<dt>Avisos</dt><dd>' + esc(m.avisos.join(' · ')) + '</dd>' : '') +
-    (localMode ? '<dt>Compartilhamento</dt><dd>Só neste aparelho (abra a página publicada para salvar para a equipe)</dd>' : '');
+    '<dt>SKUs</dt><dd>' + (m.skus || BASE.rows.length).toLocaleString('pt-BR') + '</dd>' +
+    '<dt>Códigos de barras</dt><dd>' + (m.barras || 0).toLocaleString('pt-BR') + '</dd>';
 }
 
-/* ---------- consulta ---------- */
 function lookup(raw){
   const clean = raw.replace(/[\s.\-]/g, '');
   const digits = /^\d+$/.test(clean);
@@ -394,9 +423,9 @@ function ensureResTable(){
 }
 function emptyConsulta(){
   resTable = resBody = null;
-  $('#resarea').innerHTML = BASE
+  $('#resarea').innerHTML = BASE && BASE.rows && BASE.rows.length
     ? '<div class="empty"><strong>Pronto para consultar.</strong><span>Bipe uma etiqueta ou digite um SKU. Cada resultado vem com um campo para o preço da gôndola e o botão Registrar.</span></div>'
-    : '<div class="empty"><strong>Ainda não há base 8004.</strong><span>Carregue o relatório na aba <a href="#relatorio" style="color:var(--link)">Relatório 8004</a>. Depois disso, qualquer pessoa da equipe consulta direto daqui, até pelo celular.</span></div>';
+    : '<div class="empty"><strong>Ainda não há base 8004.</strong><span>Carregue o relatório na aba <a href="#relatorio" style="color:var(--link)">Relatório 8004</a>.</span></div>';
 }
 emptyConsulta();
 
@@ -410,17 +439,71 @@ function suggest(info, etq){
   return etq < sys ? 'ABAIXO' : 'ACIMA';
 }
 
+function mapAuditRow(r){
+  return {
+    id: r.id,
+    ts: Number(r.ts),
+    dia: r.dia,
+    auditor: r.auditor || '',
+    uid: r.user_id || null,
+    codigo: r.codigo || '',
+    sku: r.sku || '',
+    barras: r.barras || '',
+    desc: r.descricao || '',
+    reg: r.preco_regular != null ? Number(r.preco_regular) : null,
+    ofr: r.preco_oferta != null ? Number(r.preco_oferta) : null,
+    desconto: r.desconto != null ? Number(r.desconto) : null,
+    sistema: r.preco_sistema != null ? Number(r.preco_sistema) : null,
+    etiqueta: r.preco_etiqueta != null ? Number(r.preco_etiqueta) : null,
+    dif: r.diferenca != null ? Number(r.diferenca) : null,
+    status: r.situacao,
+    obs: r.observacao || ''
+  };
+}
+
+async function saveAuditRecord(rec){
+  if (!sb) throw new Error('Cliente Supabase não inicializado.');
+  const payload = {
+    ts: rec.ts,
+    dia: rec.dia,
+    auditor: rec.auditor,
+    user_id: uid || null,
+    codigo: rec.codigo,
+    sku: rec.sku,
+    barras: rec.barras,
+    descricao: rec.desc,
+    preco_regular: rec.reg,
+    preco_oferta: rec.ofr,
+    desconto: rec.desconto,
+    preco_sistema: rec.sistema,
+    preco_etiqueta: rec.etiqueta,
+    diferenca: rec.dif,
+    situacao: rec.status,
+    observacao: rec.obs
+  };
+  const { data, error } = await sb.from('auditorias').insert(payload).select().single();
+  if (error) throw error;
+  const saved = mapAuditRow(data);
+  if (!audits.some(x => x.id === saved.id)) {
+    audits.unshift(saved);
+    audits.sort((a, b) => b.ts - a.ts);
+  }
+  if (!$('#v-auditados').hidden) renderAudits();
+  return saved;
+}
+
 function addResultRow(code, idx, multi){
   ensureResTable();
   const tr = document.createElement('tr');
   let info = null;
-  if (idx >= 0) {
+  if (idx >= 0 && BASE) {
     const r = BASE.rows[idx], of = offerOf(r);
-    info = {sku: r[0], barras: (r[2] || []).join(' / '), desc: r[1], reg: r[3], ofr: of.valor, ofertaAtiva: of.ativa, fora: of.fora, sistema: of.ativa ? of.valor : r[3]};
+    info = {sku: r[0], barras: (r[2] || []).join(' / '), desc: r[1], reg: r[3], ofr: of.valor, ofertaAtiva: of.ativa, fora: of.fora, maior: of.maior, sistema: of.ativa ? of.valor : r[3]};
     const tags = [];
     if (multi) tags.push('<span class="tag">Cód. barras em mais de um SKU</span>');
     if (of.fora) tags.push('<span class="tag info">Oferta fora da vigência</span>');
-    if (r[3] == null) tags.push('<span class="tag nf">Preço regular ausente no 8004</span>');
+    if (of.maior) tags.push('<span class="tag">Oferta maior ou igual ao regular</span>');
+    if (r[3] == null) tags.push('<span class="tag nf">Preço regular zerado ou ausente no 8004</span>');
     tr.innerHTML =
       '<td data-l="SKU" class="cod"><b>' + esc(r[0]) + '</b></td>' +
       '<td data-l="Cód. Barras" class="cod">' + esc(info.barras || '') + '</td>' +
@@ -432,7 +515,7 @@ function addResultRow(code, idx, multi){
   }
   tr.className = 'al-' + (info ? '' : 'NAOCAD');
   const td = document.createElement('td'); td.className = 'audcell'; td.dataset.l = 'Auditoria';
-  const opts = ST_KEYS.map(k => '<option value="' + k + '">' + (k === 'OK' ? 'Conforme' : ST[k].label) + '</option>').join('');
+  const opts = '<option value="">Escolha a situação</option>' + ST_KEYS.map(k => '<option value="' + k + '">' + (k === 'OK' ? 'Conforme' : ST[k].label) + '</option>').join('');
   td.innerHTML =
     '<div class="aud">' +
       '<input class="in etq" type="text" inputmode="decimal" placeholder="Etiqueta R$" aria-label="Preço da etiqueta">' +
@@ -443,9 +526,14 @@ function addResultRow(code, idx, multi){
       '<div class="msg"></div>' +
     '</div>';
   tr.appendChild(td);
-  const etq = td.querySelector('.etq'), sit = td.querySelector('.sit'), btn = td.querySelector('.reg'), msg = td.querySelector('.msg');
+  const etq = td.querySelector('.etq'), sit = td.querySelector('.sit'), obsIn = td.querySelector('.obs'), btn = td.querySelector('.reg'), msg = td.querySelector('.msg');
   let manual = false;
-  const upd = () => { if (manual) return; const v = parsePrice(etq.value); const s = suggest(info, v); if (s) sit.value = s; tr.className = 'al-' + (sit.value === 'OK' ? '' : sit.value); };
+  const upd = () => {
+    if (manual) return;
+    const v = parsePrice(etq.value);
+    sit.value = suggest(info, v) || '';
+    tr.className = 'al-' + (sit.value === 'OK' ? '' : sit.value);
+  };
   upd();
   etq.addEventListener('input', upd);
   etq.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); btn.click(); } });
@@ -456,6 +544,10 @@ function addResultRow(code, idx, multi){
     const ev = parsePrice(etq.value);
     if (etq.value.trim() && ev == null) { msg.textContent = 'Preço da etiqueta inválido. Use o formato 12,90.'; msg.style.color = 'var(--red)'; return; }
     const status = sit.value;
+    if (!status) { msg.textContent = 'Escolha a situação antes de registrar.'; msg.style.color = 'var(--red)'; sit.focus(); return; }
+    btn.disabled = true;
+    msg.textContent = 'Salvando…';
+    msg.style.color = 'var(--muted)';
     const rec = {
       ts: Date.now(), dia: today(), auditor, uid: uid || null, codigo: code,
       sku: info ? String(info.sku) : '', barras: info ? info.barras : (/^\d+$/.test(code.replace(/[\s.\-]/g,'')) ? code : ''),
@@ -463,393 +555,390 @@ function addResultRow(code, idx, multi){
       desconto: info && info.ofertaAtiva && info.reg ? r2((info.reg - info.ofr) / info.reg * 10000) / 10000 : null,
       sistema: info ? info.sistema : null, etiqueta: ev,
       dif: ev != null && info && info.sistema != null ? r2(ev - info.sistema) : null,
-      status, obs: obsJoin(td.querySelector('.obs').value.trim(), multi ? 'Cód. barras em mais de um SKU' : '', info && info.fora ? 'Oferta fora da vigência' : '', info && info.reg == null ? 'Preço regular ausente no 8004' : '')
+      status, obs: obsIn.value.trim()
     };
-    btn.disabled = true; btn.textContent = 'Salvando…'; msg.textContent = '';
     try {
-      await saveAudit(rec);
-      btn.textContent = 'Registrado ' + pad(new Date().getHours()) + ':' + pad(new Date().getMinutes());
+      await saveAuditRecord(rec);
       tr.classList.add('done');
-      [etq, sit, td.querySelector('.obs')].forEach(x => x.disabled = true);
-      focusNext(tr);
-    } catch (e) {
-      btn.disabled = false; btn.textContent = 'Registrar';
+      msg.textContent = 'Registrado às ' + brDateTime(rec.ts).split(' ')[1] + '.';
+      msg.style.color = 'var(--s-ok)';
+    } catch (err) {
+      btn.disabled = false;
+      msg.textContent = 'Erro ao salvar: ' + (err && err.message ? err.message : 'tente novamente');
       msg.style.color = 'var(--red)';
-      msg.textContent = (e && e.code === 'quota_exceeded') ? 'A base de auditorias está cheia. Baixe a planilha e exclua registros antigos.' : 'Não consegui salvar. Confira a conexão e tente de novo.';
     }
   });
-  resBody.insertBefore(tr, resBody.firstChild);
-  return etq;
+  resBody.prepend(tr);
 }
-function obsJoin(){ return Array.from(arguments).filter(Boolean).join(' · '); }
-function focusNext(){ $('#codigo').focus(); }
 
 $('#fconsulta').addEventListener('submit', e => {
   e.preventDefault();
-  const inp = $('#codigo');
-  const codes = inp.value.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
-  if (!codes.length) return;
-  if (!BASE) { emptyConsulta(); return; }
-  let firstEtq = null;
-  codes.slice().reverse().forEach(c => {
-    const res = lookup(c);
-    if (!res.idxs.length) firstEtq = addResultRow(c, -1, false);
-    else res.idxs.slice().reverse().forEach(i => { firstEtq = addResultRow(c, i, res.multi); });
+  const raw = $('#codigo').value.trim();
+  if (!raw) return;
+  const parts = raw.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
+  parts.forEach(p => {
+    const r = lookup(p);
+    if (r.idxs.length) r.idxs.forEach(idx => addResultRow(r.code, idx, r.multi));
+    else addResultRow(r.code, -1, false);
   });
-  inp.value = '';
-  if (codes.length === 1 && firstEtq && matchMedia('(pointer:fine)').matches) inp.focus();
-  else inp.focus();
+  $('#codigo').value = '';
+  $('#codigo').focus();
 });
-$('#limpar').addEventListener('click', () => { emptyConsulta(); $('#codigo').focus(); });
-
-/* ---------- registros ---------- */
-async function saveAudit(rec){
-  if (db) { await db.collection('auditorias').add(rec); return; }
-  rec._id = 'L' + rec.ts + Math.random().toString(36).slice(2, 6);
-  audits.unshift(rec);
-  try { ls.set('ct_audits_local', JSON.stringify(audits.slice(0, 3000))); } catch(e){}
-  renderAudits();
-}
-async function deleteAudit(id){
-  if (db) { await db.doc('auditorias/' + id).delete(); return; }
-  audits = audits.filter(a => a._id !== id);
-  ls.set('ct_audits_local', JSON.stringify(audits));
-  renderAudits();
-}
+$('#limpar').addEventListener('click', emptyConsulta);
 
 /* ---------- itens auditados ---------- */
-let statFilter = '';
-['#fde','#fate','#fsit','#ftxt'].forEach(s => $(s).addEventListener('input', () => { if (s === '#fsit') statFilter = ''; renderAudits(); }));
-$('#fhoje').addEventListener('click', () => { $('#fde').value = $('#fate').value = today(); renderAudits(); });
-$('#ftudo').addEventListener('click', () => { $('#fde').value = $('#fate').value = ''; $('#fsit').value = ''; $('#ftxt').value = ''; statFilter = ''; renderAudits(); });
+$('#fde').value = today();
+$('#fate').value = today();
+$('#fhoje').addEventListener('click', () => { $('#fde').value = today(); $('#fate').value = today(); renderAudits(); });
+$('#ftudo').addEventListener('click', () => { $('#fde').value = ''; $('#fate').value = ''; renderAudits(); });
+['#fde','#fate','#fsit','#ftxt'].forEach(sel => $(sel).addEventListener('input', () => renderAudits()));
 
-function filtered(){
-  const de = $('#fde').value, ate = $('#fate').value, sit = statFilter || $('#fsit').value, q = $('#ftxt').value.trim().toLowerCase();
-  const qn = normCode(q);
+function filteredAudits(){
+  const de = $('#fde').value, ate = $('#fate').value, sit = $('#fsit').value;
+  const q = $('#ftxt').value.trim().toLowerCase();
   return audits.filter(a => {
-    const d = a.dia || isoDay(new Date(a.ts));
-    if (de && d < de) return false;
-    if (ate && d > ate) return false;
+    if (de && a.dia < de) return false;
+    if (ate && a.dia > ate) return false;
+    if (statFilter && a.status !== statFilter) return false;
     if (sit === 'ALERTA' && a.status === 'OK') return false;
     if (sit && sit !== 'ALERTA' && a.status !== sit) return false;
     if (q) {
-      const hay = [a.sku, a.barras, a.desc, a.auditor, a.obs, a.codigo].join(' ').toLowerCase();
-      if (hay.indexOf(q) < 0 && !(qn && (normCode(a.sku) === qn || String(a.barras).split(' / ').some(b => normCode(b) === qn)))) return false;
+      const hay = [a.sku, a.codigo, a.barras, a.desc, a.auditor, a.obs].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
     }
     return true;
   });
 }
+
 function renderAudits(){
-  if ($('#v-auditados').hidden) return;
-  const base = (() => { const keep = statFilter; statFilter = ''; const sv = $('#fsit').value; $('#fsit').value = ''; const l = filtered(); $('#fsit').value = sv; statFilter = keep; return l; })();
-  const list = filtered();
-  const cnt = {}; ST_KEYS.forEach(k => cnt[k] = 0); base.forEach(a => cnt[a.status] = (cnt[a.status] || 0) + 1);
-  const conf = base.length ? cnt.OK / base.length : null;
-  const st = $('#stats'); st.innerHTML = '';
-  const mk = (k, val, lab) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'stat k-' + k; b.setAttribute('aria-pressed', statFilter === k ? 'true' : 'false'); b.innerHTML = '<b>' + esc(val) + '</b><span>' + esc(lab) + '</span>'; b.addEventListener('click', () => { statFilter = (statFilter === k || k === 'ALL') ? '' : k; renderAudits(); }); st.appendChild(b); };
-  mk('ALL', base.length.toLocaleString('pt-BR'), 'Itens auditados');
-  mk('OK', conf == null ? '—' : pct(conf), 'Conformidade');
-  ['ABAIXO','ACIMA','OFERTA','SEM','NAOCAD'].forEach(k => mk(k, cnt[k], ST[k].n + '. ' + ST[k].label));
-  const area = $('#audarea');
-  if (!audits.length) { area.innerHTML = '<div class="empty"><strong>Nenhum item auditado ainda.</strong><span>Na Consulta rápida, informe o preço da etiqueta e toque em Registrar. Cada registro aparece aqui para toda a equipe, com data, auditor e situação.</span></div>'; return; }
-  if (!list.length) { area.innerHTML = '<div class="empty"><strong>Nada com esse filtro.</strong><span>Mude o período, a situação ou a busca.</span></div>'; return; }
-  const max = 500, shown = list.slice(0, max);
-  let h = '<div class="tblwrap"><table class="res"><thead><tr><th>Data/Hora</th><th>Auditor</th><th>SKU</th><th>Cód. Barras</th><th>Descrição</th><th class="num">Regular</th><th class="num">Oferta</th><th class="num">Sistema</th><th class="num">Etiqueta</th><th class="num">Diferença</th><th>Situação</th><th>Observação</th><th></th></tr></thead><tbody>';
-  shown.forEach(a => {
-    h += '<tr class="al-' + (a.status === 'OK' ? '' : esc(a.status)) + '">' +
-      '<td data-l="Data/Hora" class="num">' + esc(brDateTime(a.ts)) + '</td>' +
-      '<td data-l="Auditor">' + esc(a.auditor) + '</td>' +
-      '<td data-l="SKU" class="cod">' + esc(a.sku || a.codigo) + '</td>' +
-      '<td data-l="Cód. Barras" class="cod">' + esc(a.barras) + '</td>' +
-      '<td data-l="Descrição">' + esc(a.desc) + '</td>' +
-      '<td data-l="Regular" class="num">' + money(a.reg) + '</td>' +
-      '<td data-l="Oferta" class="num">' + (a.ofr ? money(a.ofr) : '—') + '</td>' +
-      '<td data-l="Sistema" class="num"><b>' + money(a.sistema) + '</b></td>' +
-      '<td data-l="Etiqueta" class="num">' + money(a.etiqueta) + '</td>' +
-      '<td data-l="Diferença" class="num">' + (a.dif == null ? '' : (a.dif > 0 ? '+' : '') + money(a.dif)) + '</td>' +
-      '<td data-l="Situação"><span class="pill st-' + esc(a.status) + '">' + esc(ST[a.status] ? ST[a.status].label : a.status) + '</span></td>' +
-      '<td data-l="Observação">' + esc(a.obs) + '</td>' +
-      '<td data-l=""><button class="del" type="button" data-id="' + esc(a._id) + '">Excluir</button></td></tr>';
+  const list = filteredAudits();
+  const counts = {}; ST_KEYS.forEach(k => counts[k] = 0);
+  audits.forEach(a => {
+    const de = $('#fde').value, ate = $('#fate').value;
+    if (de && a.dia < de) return;
+    if (ate && a.dia > ate) return;
+    counts[a.status] = (counts[a.status] || 0) + 1;
   });
-  h += '</tbody></table></div>';
-  if (list.length > max) h += '<p class="hint" style="margin-top:6px">Mostrando ' + max + ' de ' + list.length.toLocaleString('pt-BR') + '. A planilha leva todos.</p>';
-  area.innerHTML = h;
-  area.querySelectorAll('.del').forEach(b => b.addEventListener('click', async () => {
-    if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Confirmar'; setTimeout(() => { b.classList.remove('arm'); b.textContent = 'Excluir'; }, 4000); return; }
-    b.disabled = true;
-    try { await deleteAudit(b.dataset.id); } catch(e){ b.disabled = false; b.textContent = 'Sem permissão'; }
+  $('#stats').innerHTML = ST_KEYS.map(k =>
+    '<button type="button" class="stat k-' + k + '" aria-pressed="' + (statFilter === k ? 'true' : 'false') + '" data-st="' + k + '">' +
+      '<b>' + (counts[k] || 0) + '</b><span>' + esc(ST[k].label) + '</span></button>'
+  ).join('');
+  $('#stats').querySelectorAll('.stat').forEach(b => b.addEventListener('click', () => {
+    statFilter = statFilter === b.dataset.st ? '' : b.dataset.st;
+    renderAudits();
   }));
+  if (!list.length) {
+    $('#audarea').innerHTML = '<div class="empty"><strong>Nenhum registro encontrado para o filtro atual.</strong></div>';
+    return;
+  }
+  const rowsHtml = list.map(a =>
+    '<tr class="al-' + (a.status === 'OK' ? '' : a.status) + '">' +
+      '<td>' + esc(brDateTime(a.ts)) + '</td>' +
+      '<td>' + esc(a.auditor) + '</td>' +
+      '<td class="cod"><b>' + esc(a.sku || a.codigo) + '</b>' + (a.barras ? '<div class="hint">' + esc(a.barras) + '</div>' : '') + '</td>' +
+      '<td>' + esc(a.desc) + (a.obs ? '<div class="hint">Obs: ' + esc(a.obs) + '</div>' : '') + '</td>' +
+      '<td class="num">' + (a.sistema == null ? '—' : 'R$ ' + money(a.sistema)) + '</td>' +
+      '<td class="num">' + (a.etiqueta == null ? '—' : 'R$ ' + money(a.etiqueta)) + '</td>' +
+      '<td class="num">' + (a.dif == null ? '—' : (a.dif > 0 ? '+' : '') + money(a.dif)) + '</td>' +
+      '<td><span class="pill st-' + a.status + '">' + esc((ST[a.status] && ST[a.status].label) || a.status) + '</span></td>' +
+      '<td><button type="button" class="del" data-id="' + esc(a.id) + '">Excluir</button></td>' +
+    '</tr>'
+  ).join('');
+  $('#audarea').innerHTML = '<div class="tblwrap"><table><thead><tr><th>Data/Hora</th><th>Auditor</th><th>SKU / Cód.</th><th>Descrição</th><th class="num">Sistema</th><th class="num">Etiqueta</th><th class="num">Dif.</th><th>Situação</th><th></th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+  $('#audarea').querySelectorAll('.del').forEach(btn => {
+    let armed = false;
+    btn.addEventListener('click', async () => {
+      if (!armed) { armed = true; btn.classList.add('arm'); btn.textContent = 'Confirmar'; setTimeout(() => { armed = false; btn.classList.remove('arm'); btn.textContent = 'Excluir'; }, 3500); return; }
+      btn.disabled = true;
+      const { error } = await sb.from('auditorias').delete().eq('id', btn.dataset.id);
+      if (!error) { audits = audits.filter(x => x.id !== btn.dataset.id); renderAudits(); }
+      else { btn.disabled = false; alert('Erro ao excluir: ' + error.message); }
+    });
+  });
 }
 
-/* ---------- planilha ---------- */
-const HDR = {font:{bold:true, color:{rgb:'FFFFFF'}, name:'Calibri'}, fill:{patternType:'solid', fgColor:{rgb:'002F1B'}}, alignment:{vertical:'center', wrapText:true}};
-const TITLE = {font:{bold:true, sz:14, color:{rgb:'BD0000'}}};
-const BOLD = {font:{bold:true}};
-const SUB = {font:{bold:true, color:{rgb:'002F1B'}}, fill:{patternType:'solid', fgColor:{rgb:'F2EFED'}}};
-function excelSerial(ms){ const d = new Date(ms); return (ms - d.getTimezoneOffset() * 60000) / 86400000 + 25569; }
-function C(v, opt){ opt = opt || {}; if (v == null || v === '') return opt.s ? {t:'s', v:'', s:opt.s} : null; const c = typeof v === 'number' ? {t:'n', v} : {t:'s', v:String(v)}; if (opt.z) c.z = opt.z; if (opt.s) c.s = opt.s; return c; }
-function sheet(rows, widths, filterRange){
-  const ws = {}; let maxC = 0;
-  rows.forEach((r, ri) => { r.forEach((c, ci) => { if (c) ws[XLSX.utils.encode_cell({r:ri, c:ci})] = c; }); maxC = Math.max(maxC, r.length); });
-  ws['!ref'] = XLSX.utils.encode_range({s:{r:0,c:0}, e:{r:Math.max(rows.length - 1, 0), c:Math.max(maxC - 1, 0)}});
-  if (widths) ws['!cols'] = widths.map(w => ({wch:w}));
-  if (filterRange) ws['!autofilter'] = {ref: filterRange};
-  return ws;
-}
-const AUD_H = ['Data/Hora','Auditor','SKU','Cód. Barras','Descrição','Preço Regular','Preço Oferta','% Desconto','Preço Sistema','Preço Etiqueta','Diferença','Status','Observação'];
-const AUD_W = [16,16,11,30,42,13,13,11,13,13,11,28,40];
-function audRow(a){
-  const fill = ST[a.status] && ST[a.status].fill;
-  const s = fill ? {fill:{patternType:'solid', fgColor:{rgb:fill}}} : undefined;
-  const sc = (extra) => s ? Object.assign({}, s, extra || {}) : (extra || undefined);
-  return [
-    C(excelSerial(a.ts), {z:'dd/mm/yyyy hh:mm', s:sc()}),
-    C(a.auditor, {s:sc()}), C(a.sku || a.codigo, {s:sc()}), {t:'s', v:String(a.barras || ''), s:sc()}, C(a.desc, {s:sc()}),
-    C(a.reg, {z:'#,##0.00', s:sc()}), C(a.ofr, {z:'#,##0.00', s:sc()}) || {t:'s', v:'—', s:sc({alignment:{horizontal:'right'}})},
-    C(a.desconto, {z:'0.0%', s:sc()}), C(a.sistema, {z:'#,##0.00', s:sc({font:{bold:true}})}), C(a.etiqueta, {z:'#,##0.00', s:sc()}),
-    C(a.dif, {z:'+#,##0.00;-#,##0.00;0.00', s:sc()}),
-    C(a.status === 'OK' ? 'OK' : ST[a.status] ? ST[a.status].n + '. ' + ST[a.status].label : a.status, {s:sc(a.status !== 'OK' ? {font:{bold:true}} : null)}),
-    C(a.obs, {s:sc()})
-  ];
-}
-function alertSort(a, b){ const d = (ST[a.status] ? ST[a.status].n : 9) - (ST[b.status] ? ST[b.status].n : 9); if (d) return d; return Math.abs(b.dif || 0) - Math.abs(a.dif || 0); }
-function buildWorkbook(list){
+$('#baixar').addEventListener('click', () => {
+  const list = filteredAudits();
+  if (!list.length) { $('#dlmsg').textContent = 'Não há itens no filtro atual para exportar.'; return; }
   const wb = XLSX.utils.book_new();
-  const sorted = list.slice().sort((a, b) => a.ts - b.ts);
-  const hdr = AUD_H.map(h => C(h, {s:HDR}));
-  const r1 = [hdr].concat(sorted.map(audRow));
-  XLSX.utils.book_append_sheet(wb, sheet(r1, AUD_W, 'A1:M' + r1.length), 'Auditoria');
-  const al = list.filter(a => a.status !== 'OK').sort(alertSort);
-  const r2_ = [hdr].concat(al.map(audRow));
-  XLSX.utils.book_append_sheet(wb, sheet(r2_, AUD_W, 'A1:M' + Math.max(r2_.length, 1)), 'Alertas');
-  // Resumo
-  const skus = new Set(list.map(a => a.sku || ('#' + a.codigo)));
-  const ofSkus = new Set(list.filter(a => a.ofr > 0).map(a => a.sku));
-  const ok = list.filter(a => a.status === 'OK').length;
-  const de = $('#fde').value, ate = $('#fate').value;
-  const R = [];
-  R.push([C('Resumo da auditoria de preços · Casa Teruya', {s:TITLE})]);
-  R.push([C('Período'), C(de || ate ? (brDate(de) || 'início') + ' a ' + (brDate(ate) || 'hoje') : 'Todos os registros')]);
-  R.push([C('Gerado em'), C(brDateTime(Date.now()))]);
-  R.push([C('Base 8004'), C(BASE ? BASE.meta.arquivo + ' · ' + brDateTime(BASE.meta.em) : '—')]);
-  R.push([]);
-  R.push([C('Indicador', {s:HDR}), C('Valor', {s:HDR})]);
-  R.push([C('Itens auditados'), C(list.length)]);
-  R.push([C('SKUs distintos'), C(skus.size)]);
-  R.push([C('SKUs com oferta ativa'), C(ofSkus.size)]);
-  R.push([C('Conformidade (%)'), C(list.length ? ok / list.length : null, {z:'0.0%', s:BOLD})]);
-  R.push([]);
-  R.push([C('Situação', {s:HDR}), C('Quantidade', {s:HDR})]);
-  ['ABAIXO','ACIMA','OFERTA','SEM','NAOCAD'].forEach(k => R.push([C(ST[k].n + '. ' + ST[k].label, {s:{fill:{patternType:'solid', fgColor:{rgb:ST[k].fill}}}}), C(list.filter(a => a.status === k).length)]));
-  R.push([C('OK (conforme)'), C(ok)]);
-  R.push([]);
-  R.push([C('Por auditor', {s:SUB})]);
-  R.push(['Auditor','Itens','Conformes','Alertas','Conformidade'].map(h => C(h, {s:HDR})));
-  const byA = {};
-  list.forEach(a => { const k = a.auditor || '—'; byA[k] = byA[k] || {n:0, ok:0}; byA[k].n++; if (a.status === 'OK') byA[k].ok++; });
-  Object.keys(byA).sort().forEach(k => R.push([C(k), C(byA[k].n), C(byA[k].ok), C(byA[k].n - byA[k].ok), C(byA[k].ok / byA[k].n, {z:'0.0%'})]));
-  R.push([]);
-  R.push([C('Top 10 alertas mais críticos', {s:SUB})]);
-  R.push(['#','SKU','Descrição','Preço Sistema','Preço Etiqueta','Diferença','Status','Auditor','Data/Hora'].map(h => C(h, {s:HDR})));
-  al.slice(0, 10).forEach((a, i) => { const s = {fill:{patternType:'solid', fgColor:{rgb:ST[a.status].fill}}}; R.push([C(i + 1, {s}), C(a.sku || a.codigo, {s}), C(a.desc, {s}), C(a.sistema, {z:'#,##0.00', s}), C(a.etiqueta, {z:'#,##0.00', s}), C(a.dif, {z:'+#,##0.00;-#,##0.00;0.00', s}), C(ST[a.status].n + '. ' + ST[a.status].label, {s}), C(a.auditor, {s}), C(excelSerial(a.ts), {z:'dd/mm/yyyy hh:mm', s})]); });
-  if (!al.length) R.push([C('Nenhum alerta no período.')]);
-  XLSX.utils.book_append_sheet(wb, sheet(R, [34,14,40,14,14,12,30,16,16]), 'Resumo');
-  return wb;
-}
-$('#baixar').addEventListener('click', async () => {
-  const msg = $('#dlmsg');
-  const list = filtered();
-  if (!list.length) { msg.textContent = 'Não há itens no filtro atual para baixar.'; return; }
-  if (typeof XLSX === 'undefined') { msg.textContent = 'O gerador de planilha não carregou. Recarregue a página.'; return; }
-  const wb = buildWorkbook(list);
-  const name = 'Itens auditados ' + today() + '.xlsx';
-  const buf = XLSX.write(wb, {type:'array', bookType:'xlsx'});
-  if (downloads) {
-    try { await downloads.save({filename:name, data:buf}); msg.textContent = 'Planilha salva: ' + name + ' (' + list.length + ' itens).'; }
-    catch (e) { msg.textContent = e && e.code === 'declined' ? 'Download cancelado.' : 'Não foi possível salvar a planilha aqui. Tente pelo navegador do computador.'; }
-  } else if (!window.claude) {
-    XLSX.writeFile(wb, name); msg.textContent = 'Planilha gerada: ' + name + '.';
-  } else { msg.textContent = 'Download indisponível nesta visualização. Abra a página no navegador.'; }
+  const mapObj = a => ({
+    DataHora: brDateTime(a.ts), Dia: brDate(a.dia), Auditor: a.auditor, SKU: a.sku,
+    CodigoConsultado: a.codigo, CodBarras: a.barras, Descricao: a.desc,
+    PrecoRegular: a.reg, PrecoOferta: a.ofr, PrecoSistema: a.sistema,
+    PrecoEtiqueta: a.etiqueta, Diferenca: a.dif,
+    Situacao: (ST[a.status] && ST[a.status].label) || a.status, Observacao: a.obs
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(list.map(mapObj)), 'Auditoria');
+  const alertas = list.filter(a => a.status !== 'OK');
+  if (alertas.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(alertas.map(mapObj)), 'Alertas');
+  const resumo = ST_KEYS.map(k => ({ Situação: ST[k].label, Quantidade: list.filter(a => a.status === k).length }));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(resumo), 'Resumo');
+  XLSX.writeFile(wb, 'auditoria-8004-' + today() + '.xlsx');
+  $('#dlmsg').textContent = 'Planilha gerada com ' + list.length + ' registro(s).';
 });
 
-/* ---------- relatório 8004: leitura e mapeamento ---------- */
-const FIELDS = [
-  {k:'sku',  canon:'COD_PRODUTO',        label:'SKU (COD_PRODUTO)',            req:true,  syn:['CODIGO','COD_PROD','CODPRODUTO','SKU','CODIGO_PRODUTO','COD','COD_ITEM','CODIGO_INTERNO','CD_PRODUTO','PRODUTO']},
-  {k:'desc', canon:'DESCRICAO',          label:'Descrição (DESCRICAO)',         req:true,  syn:['DESCRICAO_PRODUTO','DESC','NOME','NOME_PRODUTO','DESCRICAO_DO_PRODUTO','DS_PRODUTO']},
-  {k:'bar',  canon:'COD_BARRAS',         label:'Código de barras (COD_BARRAS)', req:true,  syn:['CODIGO_BARRAS','CODIGO_DE_BARRAS','EAN','GTIN','BARRAS','CODBARRAS','EAN13','COD_EAN','CD_BARRAS']},
-  {k:'reg',  canon:'PRECO_REGULAR',      label:'Preço regular (PRECO_REGULAR)', req:true,  syn:['PRECO','PRECO_VENDA','PRECO_NORMAL','VALOR','VALOR_VENDA','PR_VENDA','PRECO_VAREJO','VL_VENDA']},
-  {k:'ofr',  canon:'PRECO_OFERTA',       label:'Preço oferta (PRECO_OFERTA)',   req:true,  syn:['OFERTA','PRECO_PROMOCIONAL','PROMOCAO','PRECO_PROMOCAO','VALOR_OFERTA','PR_OFERTA','VL_OFERTA']},
-  {k:'ini',  canon:'DATA_INICIO_OFERTA', label:'Início da oferta (opcional)',   req:false, syn:['INICIO_OFERTA','DT_INICIO','DATA_INICIO','INICIO','DT_INI_OFERTA','DT_INICIO_OFERTA']},
-  {k:'fim',  canon:'DATA_FIM_OFERTA',    label:'Fim da oferta (opcional)',      req:false, syn:['FIM_OFERTA','DT_FIM','DATA_FIM','FIM','VALIDADE_OFERTA','DT_FIM_OFERTA']}
-];
-const normH = h => String(h == null ? '' : h).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().trim().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '');
-const STOCK = /ESTOQUE|SALDO|QTD|QUANT|ESTQ/;
-let PARSE = null; // {name, grid, hRow, cols, map:{k:{col,state}}, confirmed}
+/* ---------- importação 8004 ---------- */
+let parsedPreview = null;
+const drop = $('#drop'), arqIn = $('#arquivo');
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+arqIn.addEventListener('change', () => { if (arqIn.files[0]) handleFile(arqIn.files[0]); });
 
-const drop = $('#drop');
-['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
-['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
-drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) readFile(f); });
-$('#arquivo').addEventListener('change', e => { const f = e.target.files[0]; if (f) readFile(f); e.target.value = ''; });
+function findCol(headers, aliases){
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, ' ').trim();
+  const nh = headers.map(norm);
+  for (const al of aliases) {
+    const na = norm(al);
+    const idx = nh.findIndex(h => h === na || h.includes(na));
+    if (idx >= 0) return idx;
+  }
+  return -1;
+}
 
-function readFile(f){
-  $('#arqnome').textContent = f.name + ' · lendo…';
-  if (typeof XLSX === 'undefined') { $('#arqnome').textContent = 'O leitor de planilhas não carregou. Recarregue a página.'; return; }
-  const fr = new FileReader();
-  fr.onload = () => {
+function handleFile(file){
+  $('#arqnome').textContent = file.name;
+  $('#procmsg').textContent = '';
+  const reader = new FileReader();
+  reader.onload = e => {
     try {
-      const wb = XLSX.read(new Uint8Array(fr.result), {type:'array', cellDates:true, raw:false, codepage:1252});
+      const data = new Uint8Array(e.target.result);
+      const wb = XLSX.read(data, {type:'array', cellDates:true});
       const ws = wb.Sheets[wb.SheetNames[0]];
-      const grid = XLSX.utils.sheet_to_json(ws, {header:1, raw:true, defval:'', blankrows:true});
-      analyse(f.name, grid);
-      $('#arqnome').textContent = f.name + ' · ' + (grid.length).toLocaleString('pt-BR') + ' linhas na planilha';
+      const grid = XLSX.utils.sheet_to_json(ws, {header:1, defval:''});
+      let hdrIdx = -1;
+      for (let i = 0; i < Math.min(grid.length, 25); i++) {
+        const line = grid[i].map(c => String(c || '').toLowerCase());
+        if (line.some(c => c.includes('codprod') || c.includes('sku') || c.includes('codigo') || c.includes('código'))) { hdrIdx = i; break; }
+      }
+      if (hdrIdx < 0) hdrIdx = 0;
+      const headers = grid[hdrIdx].map((h, i) => cellText(h) || ('Coluna ' + (i + 1)));
+      const cols = {
+        sku: findCol(headers, ['codprod','cod prod','codigo produto','código produto','sku','cod']),
+        desc: findCol(headers, ['descricao','descrição','produto','nome']),
+        bar: findCol(headers, ['codauxiliar','cod auxiliar','ean','codigo barras','código barras','barras','gtin']),
+        reg: findCol(headers, ['pvenda','p venda','preco venda','preço venda','regular','preco','preço']),
+        ofr: findCol(headers, ['poferta','p oferta','oferta','preco oferta','preço oferta']),
+        ini: findCol(headers, ['dtinicio','data inicio','início','inicio']),
+        fim: findCol(headers, ['dtfim','data fim','fim','validade'])
+      };
+      const grouped = new Map();
+      let totalLines = 0, totalBars = 0;
+      for (let r = hdrIdx + 1; r < grid.length; r++) {
+        const row = grid[r];
+        if (!row || !row.some(c => cellText(c) !== '')) continue;
+        totalLines++;
+        const skuRaw = cols.sku >= 0 ? cellText(row[cols.sku]) : '';
+        const sk = normCode(skuRaw);
+        if (!sk) continue;
+        const barRaw = cols.bar >= 0 ? barText(row[cols.bar]) : '';
+        const descRaw = cols.desc >= 0 ? cellText(row[cols.desc]) : '';
+        const regVal = cols.reg >= 0 ? parsePrice(row[cols.reg]) : null;
+        const ofrVal = cols.ofr >= 0 ? parsePrice(row[cols.ofr]) : null;
+        const iniVal = cols.ini >= 0 ? parseDate(row[cols.ini]) : '';
+        const fimVal = cols.fim >= 0 ? parseDate(row[cols.fim]) : '';
+        if (!grouped.has(sk)) {
+          grouped.set(sk, {sku: skuRaw || sk, desc: descRaw, bars: [], reg: regVal, ofr: ofrVal, ini: iniVal, fim: fimVal});
+        }
+        const item = grouped.get(sk);
+        if (!item.desc && descRaw) item.desc = descRaw;
+        if (item.reg == null && regVal != null) item.reg = regVal;
+        if (item.ofr == null && ofrVal != null) item.ofr = ofrVal;
+        if (!item.ini && iniVal) item.ini = iniVal;
+        if (!item.fim && fimVal) item.fim = fimVal;
+        if (barRaw && !item.bars.includes(barRaw)) { item.bars.push(barRaw); totalBars++; }
+      }
+      const rows = Array.from(grouped.values()).map(x => [x.sku, x.desc, x.bars, x.reg, x.ofr, x.ini, x.fim]);
+      const mappingSpec = [
+        ['SKU / Código', cols.sku, true],
+        ['Descrição', cols.desc, true],
+        ['Código de barras', cols.bar, false],
+        ['Preço Regular', cols.reg, true],
+        ['Preço Oferta', cols.ofr, false],
+        ['Início oferta', cols.ini, false],
+        ['Fim oferta', cols.fim, false]
+      ];
+      $('#maptb').innerHTML = mappingSpec.map(([label, idx, req]) => {
+        const found = idx >= 0;
+        const chip = found ? '<span class="chip ok">Detectada</span>' : (req ? '<span class="chip miss">Obrigatória ausente</span>' : '<span class="chip opt">Opcional</span>');
+        return '<tr><td>' + esc(label) + '</td><td>' + esc(found ? headers[idx] : '—') + '</td><td>' + chip + '</td></tr>';
+      }).join('');
+      $('#prevtb').innerHTML = rows.slice(0, 5).map(r =>
+        '<tr><td class="cod">' + esc(r[0]) + '</td><td class="cod">' + esc((r[2]||[]).join(' / ')) + '</td><td>' + esc(r[1]) + '</td><td class="num">' + (r[3]==null?'':money(r[3])) + '</td><td class="num">' + (r[4]==null?'':money(r[4])) + '</td><td>' + esc(brDate(r[5])) + '</td><td>' + esc(brDate(r[6])) + '</td></tr>'
+      ).join('');
+      const okReq = cols.sku >= 0 && cols.desc >= 0 && cols.reg >= 0 && rows.length > 0;
+      $('#mapinfo').textContent = totalLines.toLocaleString('pt-BR') + ' linha(s) lida(s) · ' + rows.length.toLocaleString('pt-BR') + ' SKU(s) único(s).';
+      $('#confbox').innerHTML = okReq
+        ? '<div class="note ok">Pronto para salvar ' + rows.length.toLocaleString('pt-BR') + ' produtos na base compartilhada.</div>'
+        : '<div class="note err">Não foi possível identificar SKU, Descrição ou Preço Regular na planilha.</div>';
+      $('#processar').disabled = !okReq;
+      parsedPreview = {
+        meta: {
+          arquivo: file.name, em: Date.now(), por: auditorIn.value.trim() || 'Equipe',
+          linhas: totalLines, skus: rows.length, barras: totalBars,
+          colunas: Object.fromEntries(mappingSpec.filter(([,i]) => i >= 0).map(([l,i]) => [l, headers[i]])),
+          avisos: []
+        },
+        rows
+      };
+      $('#mappanel').hidden = false;
     } catch (err) {
-      $('#arqnome').textContent = 'Não consegui ler ' + f.name + '. Confira se é o 8004 em .xls, .xlsx ou .csv.';
+      $('#procmsg').textContent = 'Erro ao ler arquivo: ' + err.message;
     }
   };
-  fr.readAsArrayBuffer(f);
+  reader.readAsArrayBuffer(file);
 }
-function analyse(name, grid){
-  const allSyn = new Set(); FIELDS.forEach(f => { allSyn.add(f.canon); f.syn.forEach(s => allSyn.add(s)); });
-  let hRow = 0, best = -1;
-  for (let i = 0; i < Math.min(grid.length, 30); i++) {
-    const sc = (grid[i] || []).filter(c => allSyn.has(normH(c))).length;
-    if (sc > best) { best = sc; hRow = i; }
-  }
-  const head = grid[hRow] || [];
-  const cols = head.map((h, i) => ({i, name: String(h || '').trim() || ('Coluna ' + XLSX.utils.encode_col(i)), n: normH(h), stock: STOCK.test(normH(h))}));
-  const used = new Set(), map = {};
-  FIELDS.forEach(f => { const c = cols.find(c => c.n === f.canon && !used.has(c.i)); if (c) { map[f.k] = {col:c.i, state:'ok'}; used.add(c.i); } });
-  FIELDS.forEach(f => { if (map[f.k]) return; const c = cols.find(c => !c.stock && !used.has(c.i) && f.syn.includes(c.n)); if (c) { map[f.k] = {col:c.i, state:'conf'}; used.add(c.i); } else map[f.k] = {col:-1, state: f.req ? 'miss' : 'opt'}; });
-  PARSE = {name, grid, hRow, cols, map, confirmed:false};
-  renderMap();
-}
-function renderMap(){
-  const P = PARSE; $('#mappanel').hidden = false;
-  const ign = P.cols.filter(c => c.stock).map(c => c.name);
-  $('#mapinfo').textContent = 'Cabeçalho encontrado na linha ' + (P.hRow + 1) + ' de ' + P.name + '.' + (ign.length ? ' Ignorando colunas de estoque: ' + ign.join(', ') + '.' : '');
-  const tb = $('#maptb'); tb.innerHTML = '';
-  FIELDS.forEach(f => {
-    const m = P.map[f.k];
-    const tr = document.createElement('tr');
-    const opts = '<option value="-1">(nenhuma)</option>' + P.cols.filter(c => !c.stock).map(c => '<option value="' + c.i + '"' + (c.i === m.col ? ' selected' : '') + '>' + esc(XLSX.utils.encode_col(c.i) + ' · ' + c.name) + '</option>').join('');
-    const chip = m.state === 'ok' ? '<span class="chip ok">Nome esperado</span>'
-      : m.state === 'conf' ? '<span class="chip conf">Confirme</span>'
-      : m.state === 'miss' ? '<span class="chip miss">' + (f.k === 'ofr' ? 'Não encontrada · confirme' : 'Escolha a coluna') + '</span>'
-      : '<span class="chip opt">Não usada</span>';
-    tr.innerHTML = '<td><b>' + esc(f.label) + '</b></td><td><select class="in" id="map-' + f.k + '" aria-label="Coluna para ' + esc(f.label) + '">' + opts + '</select></td><td>' + chip + '</td>';
-    tr.querySelector('select').addEventListener('change', e => {
-      const v = +e.target.value;
-      P.map[f.k] = {col:v, state: v < 0 ? (f.req ? 'miss' : 'opt') : (P.cols.find(c => c.i === v).n === f.canon ? 'ok' : 'conf')};
-      P.confirmed = false; renderMap();
-    });
-    tb.appendChild(tr);
-  });
-  // prévia
-  const pv = $('#prevtb'); pv.innerHTML = '';
-  const g = (r, k) => P.map[k].col >= 0 ? r[P.map[k].col] : '';
-  P.grid.slice(P.hRow + 1).filter(r => cellText(g(r, 'sku'))).slice(0, 5).forEach(r => {
-    const o = parsePrice(g(r, 'ofr'));
-    pv.insertAdjacentHTML('beforeend', '<tr><td class="cod">' + esc(cellText(g(r,'sku'))) + '</td><td class="cod">' + esc(barText(g(r,'bar'))) + '</td><td>' + esc(cellText(g(r,'desc'))) + '</td><td class="num">' + money(parsePrice(g(r,'reg'))) + '</td><td class="num">' + (o > 0 ? money(o) : '—') + '</td><td>' + esc(brDate(parseDate(g(r,'ini')))) + '</td><td>' + esc(brDate(parseDate(g(r,'fim')))) + '</td></tr>');
-  });
-  // confirmação
-  const needConf = FIELDS.some(f => P.map[f.k].state === 'conf' || (f.k === 'ofr' && P.map[f.k].state === 'miss'));
-  const missing = FIELDS.filter(f => f.req && f.k !== 'ofr' && P.map[f.k].col < 0);
-  const box = $('#confbox');
-  if (missing.length) box.innerHTML = '<div class="note err">Escolha a coluna de: ' + esc(missing.map(f => f.label).join(', ')) + '.</div>';
-  else if (needConf) {
-    box.innerHTML = '<div class="note"><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="confcheck"' + (P.confirmed ? ' checked' : '') + '> <span>Alguma coluna não tem o nome esperado. Conferi a prévia acima e as colunas estão certas.' + (P.map.ofr.col < 0 ? ' Sem coluna de oferta, todos os itens ficam sem oferta.' : '') + '</span></label></div>';
-    $('#confcheck').addEventListener('change', e => { P.confirmed = e.target.checked; updProc(); });
-  } else box.innerHTML = '<div class="note ok">Todas as colunas com o nome esperado.</div>';
-  P.needConf = needConf; P.missing = missing.length;
-  updProc();
-}
-function updProc(){ const P = PARSE; $('#processar').disabled = !P || P.missing > 0 || (P.needConf && !P.confirmed); }
 
 $('#processar').addEventListener('click', async () => {
-  const P = PARSE; const btn = $('#processar'), msg = $('#procmsg');
-  const g = (r, k) => P.map[k].col >= 0 ? r[P.map[k].col] : '';
-  const bySku = new Map(); let linhas = 0, difPreco = 0, semPreco = 0;
-  P.grid.slice(P.hRow + 1).forEach(r => {
-    const sku = cellText(g(r, 'sku')); if (!sku) return;
-    linhas++;
-    const k = normCode(sku); const bar = barText(g(r, 'bar'));
-    const reg = parsePrice(g(r, 'reg')), ofr = parsePrice(g(r, 'ofr'));
-    let row = bySku.get(k);
-    if (!row) { row = [sku, cellText(g(r, 'desc')), [], reg, ofr > 0 ? ofr : null, parseDate(g(r, 'ini')), parseDate(g(r, 'fim'))]; bySku.set(k, row); if (reg == null) semPreco++; }
-    else if (reg !== row[3] || ((ofr > 0 ? ofr : null) !== row[4])) difPreco++;
-    if (bar && !row[2].includes(bar)) row[2].push(bar);
-  });
-  const rows = Array.from(bySku.values());
-  const barSet = new Map(); rows.forEach(r => r[2].forEach(b => { const k = normCode(b); barSet.set(k, (barSet.get(k) || 0) + 1); }));
-  const multi = Array.from(barSet.values()).filter(n => n > 1).length;
-  const avisos = [];
-  if (semPreco) avisos.push(semPreco + ' SKUs sem preço regular');
-  if (difPreco) avisos.push(difPreco + ' linhas com preço diferente da 1ª linha do mesmo SKU (usei a 1ª)');
-  if (multi) avisos.push(multi + ' códigos de barras em mais de um SKU');
-  const colunas = {}; FIELDS.forEach(f => { if (P.map[f.k].col >= 0) colunas[f.canon] = P.cols.find(c => c.i === P.map[f.k].col).name; });
-  const meta = {arquivo:P.name, em:Date.now(), por:auditorIn.value.trim() || '', linhas, skus:rows.length, barras:barSet.size, colunas, avisos};
-  if (!rows.length) { msg.textContent = 'Nenhuma linha com SKU encontrada.'; return; }
+  if (!parsedPreview || !sb) return;
+  const btn = $('#processar');
   btn.disabled = true;
-  if (!db) { localMode = true; baseVerLoaded = 'local'; buildIndex(meta, rows); msg.textContent = 'Base pronta neste aparelho.'; afterLoad(); return; }
+  $('#procmsg').textContent = 'Enviando base para o Supabase…';
   try {
-    const ver = Date.now().toString(36);
-    const chunks = []; let cur = [], size = 0;
-    rows.forEach(r => { const s = JSON.stringify(r).length + 1; if (size + s > 180000 && cur.length) { chunks.push(cur); cur = []; size = 0; } cur.push(r); size += s; });
-    if (cur.length) chunks.push(cur);
-    for (let i = 0; i < chunks.length; i++) { msg.textContent = 'Salvando para a equipe… parte ' + (i + 1) + ' de ' + chunks.length; await db.doc('base_partes/' + ver + '-' + i).set({r: chunks[i]}); }
-    const old = await db.doc('base/atual').get();
-    meta.ver = ver; meta.partes = chunks.length;
-    baseVerLoaded = ver; buildIndex(meta, rows);
-    await db.doc('base/atual').set(meta);
-    if (old.exists) { const o = old.data(); for (let i = 0; i < (o.partes || 0); i++) { try { await db.doc('base_partes/' + o.ver + '-' + i).delete(); } catch(e){} } }
-    msg.textContent = 'Base salva para a equipe: ' + rows.length.toLocaleString('pt-BR') + ' SKUs.';
-    afterLoad();
-  } catch (e) {
+    const meta = { ...parsedPreview.meta, em: Date.now(), por: auditorIn.value.trim() || meta.por || 'Equipe' };
+    const { data: curr } = await sb.from('base_8004').select('version').eq('id', 1).maybeSingle();
+    const nextVer = (curr && Number(curr.version) ? Number(curr.version) : 0) + 1;
+    const { error } = await sb.from('base_8004').upsert({
+      id: 1,
+      version: nextVer,
+      meta,
+      rows: parsedPreview.rows,
+      updated_at: new Date().toISOString(),
+      updated_by: uid || null
+    }, { onConflict: 'id' });
+    if (error) throw error;
+    buildIndex(meta, parsedPreview.rows);
+    $('#procmsg').textContent = 'Base salva e sincronizada para toda a equipe!';
     btn.disabled = false;
-    msg.textContent = e && e.code === 'quota_exceeded' ? 'Espaço da base cheio. Exclua registros antigos de auditoria e tente de novo.' : 'Não consegui salvar a base para a equipe. Confira a conexão e tente de novo.';
+  } catch (err) {
+    btn.disabled = false;
+    $('#procmsg').textContent = 'Erro ao salvar base: ' + err.message;
   }
 });
-function afterLoad(){ emptyConsulta(); $('#mappanel').hidden = true; $('#arqnome').textContent = 'Nenhum arquivo escolhido'; renderBaseInfo(); }
 
-/* ---------- conexão com a base compartilhada ---------- */
-async function loadBaseVersion(meta){
-  if (!meta || meta.ver === baseVerLoaded) return;
-  $('#basetxt').textContent = 'Baixando a base 8004…';
+/* ---------- conexão e autenticação Supabase ---------- */
+function getConfig(){
+  const cfg = window.CT_CONFIG || {};
+  const url = (cfg.SUPABASE_URL || ls.get('ct_sb_url') || '').trim().replace(/\/+$/, '');
+  const key = (cfg.SUPABASE_ANON_KEY || ls.get('ct_sb_key') || '').trim();
+  return { url, key };
+}
+
+function showGate(id){
+  $('#gate-config').hidden = id !== 'config';
+  $('#gate-login').hidden = id !== 'login';
+  $('#app').hidden = id !== 'app';
+}
+
+async function loadCloudData(){
+  $('#basetxt').textContent = 'Sincronizando base 8004 e auditorias…';
+  const [{ data: baseRow, error: baseErr }, { data: audRows, error: audErr }] = await Promise.all([
+    sb.from('base_8004').select('version, meta, rows').eq('id', 1).maybeSingle(),
+    sb.from('auditorias').select('*').order('ts', { ascending: false }).limit(2000)
+  ]);
+  if (baseErr) throw baseErr;
+  if (audErr) throw audErr;
+  if (baseRow && Array.isArray(baseRow.rows) && baseRow.rows.length) {
+    buildIndex(baseRow.meta || {}, baseRow.rows);
+  } else {
+    renderBaseInfo();
+    emptyConsulta();
+  }
+  audits = (audRows || []).map(mapAuditRow);
+  if (!$('#v-auditados').hidden) renderAudits();
+
+  if (channel) { try { await sb.removeChannel(channel); } catch(e){} }
+  channel = sb.channel('casa-teruya-sync')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'base_8004' }, payload => {
+      const r = payload.new;
+      if (r && Array.isArray(r.rows) && r.rows.length) buildIndex(r.meta || {}, r.rows);
+    })
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'auditorias' }, payload => {
+      const item = mapAuditRow(payload.new);
+      if (!audits.some(x => x.id === item.id)) {
+        audits.unshift(item);
+        audits.sort((a, b) => b.ts - a.ts);
+        if (!$('#v-auditados').hidden) renderAudits();
+      }
+    })
+    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'auditorias' }, payload => {
+      const oldId = payload.old && payload.old.id;
+      if (oldId) {
+        audits = audits.filter(x => x.id !== oldId);
+        if (!$('#v-auditados').hidden) renderAudits();
+      }
+    })
+    .subscribe();
+}
+
+async function initSupabase(){
+  const { url, key } = getConfig();
+  if (!url || !key || !window.supabase) {
+    showGate('config');
+    return;
+  }
+  sb = window.supabase.createClient(url, key);
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) {
+    showGate('login');
+    return;
+  }
+  uid = session.user.id;
+  if (!auditorIn.value.trim() && session.user.email) auditorIn.value = session.user.email.split('@')[0];
+  showGate('app');
   try {
-    const parts = await Promise.all(Array.from({length: meta.partes}, (_, i) => db.doc('base_partes/' + meta.ver + '-' + i).get()));
-    if (parts.some(p => !p.exists)) throw new Error('incompleta');
-    const rows = []; parts.forEach(p => (p.data().r || []).forEach(r => rows.push(r)));
-    baseVerLoaded = meta.ver; buildIndex(meta, rows);
-    if (!resBody) emptyConsulta();
-  } catch (e) { $('#basedot').className = 'dot warn'; $('#basetxt').textContent = 'Não consegui baixar a base 8004. Recarregue a página.'; }
+    await loadCloudData();
+  } catch (err) {
+    $('#basedot').className = 'dot warn';
+    $('#basetxt').textContent = 'Erro ao sincronizar: ' + err.message;
+  }
 }
-(async function init(){
-  const timer = setTimeout(() => { if (!db) startLocal(); }, 10000);
-  const [d, u, dl] = await Promise.all([use('db'), use('user'), use('downloads')]);
-  clearTimeout(timer);
-  downloads = dl; userApi = u;
-  if (u) { try { uid = await u.id(); } catch(e){} }
-  if (!d) { startLocal(); return; }
-  db = d;
-  let gotBase = false;
-  const bt = setTimeout(() => { if (!gotBase) { $('#basedot').className = 'dot warn'; $('#basetxt').textContent = 'A base da equipe está demorando para responder…'; } }, 10000);
-  db.doc('base/atual').onSnapshot(s => {
-    if (!s.metadata.fromCache) { gotBase = true; clearTimeout(bt); }
-    if (s.exists) loadBaseVersion(s.data()); else if (!s.metadata.fromCache) { BASE = null; renderBaseInfo(); emptyConsulta(); }
-  }, () => { clearTimeout(bt); $('#basedot').className = 'dot warn'; $('#basetxt').textContent = 'Sem acesso à base da equipe nesta visualização.'; });
-  db.collection('auditorias').onSnapshot(s => {
-    audits = s.docs.map(x => Object.assign({_id: x.id}, x.data())).sort((a, b) => b.ts - a.ts);
-    renderAudits();
-  }, () => {});
-})();
-function startLocal(){
-  if (db || localMode) return;
-  localMode = true;
-  try { audits = JSON.parse(ls.get('ct_audits_local') || '[]'); } catch(e){ audits = []; }
-  renderBaseInfo(); renderAudits();
-}
+
+$('#fconfig').addEventListener('submit', async e => {
+  e.preventDefault();
+  const url = $('#cfg-url').value.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+  const key = $('#cfg-key').value.trim();
+  if (!url.startsWith('https://') || !key) {
+    $('#cfg-msg').textContent = 'Informe uma URL https:// válida e a chave publishable.';
+    return;
+  }
+  ls.set('ct_sb_url', url);
+  ls.set('ct_sb_key', key);
+  $('#cfg-msg').textContent = '';
+  await initSupabase();
+});
+
+$('#cfg-reset').addEventListener('click', () => {
+  ls.del('ct_sb_url');
+  ls.del('ct_sb_key');
+  showGate('config');
+});
+
+$('#flogin').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#lg-email').value.trim();
+  const password = $('#lg-senha').value;
+  $('#lg-msg').textContent = 'Entrando…';
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) {
+    $('#lg-msg').textContent = 'Falha no login: ' + error.message;
+    return;
+  }
+  uid = data.user.id;
+  if (!auditorIn.value.trim() && data.user.email) auditorIn.value = data.user.email.split('@')[0];
+  $('#lg-msg').textContent = '';
+  showGate('app');
+  await loadCloudData();
+});
+
+$('#sair').addEventListener('click', async () => {
+  if (sb) await sb.auth.signOut();
+  uid = null;
+  showGate('login');
+});
+
+initSupabase();
 })();
 </script>
-
-</body></html>
+</body>
+</html>
