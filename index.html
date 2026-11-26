@@ -7,9 +7,7 @@
 <title>Auditoria de Preços Casa Teruya</title>
 <script>
 /* =========================================================
-   CONFIGURAÇÃO DO SUPABASE
-   Apenas a URL do projeto e a chave publishable (nunca use
-   a chave secret no frontend).
+   CONFIGURAÇÃO DO SUPABASE (Acesso Direto / Sem Login)
    ========================================================= */
 window.CT_CONFIG = {
   SUPABASE_URL: 'https://eadsyqlpyrodwgnalamh.supabase.co',
@@ -76,7 +74,7 @@ section.view{display:grid;gap:16px}
 .field{display:grid;gap:4px;min-width:0}
 .field label{font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 input,select,button{font:inherit}
-input[type=text],input[type=password],input[type=search],input[type=date],select,.in{background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-width:0}
+input[type=text],input[type=search],input[type=date],select,.in{background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-width:0}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
 #codigo{font-size:1.15rem;padding:12px 14px;flex:1 1 280px;font-variant-numeric:tabular-nums;letter-spacing:.03em}
 .btn{border:0;border-radius:4px;padding:9px 16px;font-weight:700;cursor:pointer;background:var(--brand);color:#fff}
@@ -154,7 +152,6 @@ tr.al-NAOCAD td:first-child{box-shadow:inset 4px 0 var(--s-naocad)}
 .gate .panel{width:100%;max-width:420px;display:grid;gap:12px}
 .gate .field input{width:100%}
 .gate h2{font-size:1.2rem}
-.sair{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:4px;padding:6px 10px;font:inherit;font-size:.8rem;cursor:pointer}
 </style>
 </head>
 <body>
@@ -170,19 +167,7 @@ tr.al-NAOCAD td:first-child{box-shadow:inset 4px 0 var(--s-naocad)}
   </form>
 </div>
 
-<div class="gate" id="gate-login" hidden>
-  <form class="panel" id="flogin">
-    <h2>Entrar na auditoria</h2>
-    <p class="hint">Use o e-mail e a senha cadastrados no Supabase para a equipe.</p>
-    <div class="field"><label for="lg-email">E-mail</label><input id="lg-email" type="text" inputmode="email" autocomplete="username"></div>
-    <div class="field"><label for="lg-senha">Senha</label><input id="lg-senha" type="password" autocomplete="current-password"></div>
-    <button class="btn red big" type="submit">Entrar</button>
-    <p class="hint" id="lg-msg"></p>
-    <button class="btn ghost" type="button" id="cfg-reset">Trocar projeto do Supabase</button>
-  </form>
-</div>
-
-<div id="app" hidden>
+<div id="app">
 <header class="top">
   <div class="wrap">
     <div class="brand">
@@ -192,7 +177,6 @@ tr.al-NAOCAD td:first-child{box-shadow:inset 4px 0 var(--s-naocad)}
     <div class="auditor">
       <label for="auditor">Auditor</label>
       <input id="auditor" type="text" placeholder="Seu nome" autocomplete="name">
-      <button class="sair" type="button" id="sair">Sair</button>
     </div>
   </div>
 </header>
@@ -339,7 +323,7 @@ const ST = {
 const ST_KEYS = ['ABAIXO','ACIMA','OFERTA','SEM','NAOCAD','OK'];
 (function(){ const sel = $('#fsit'); ST_KEYS.forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = (ST[k].n < 9 ? ST[k].n + '. ' : '') + ST[k].label; sel.appendChild(o); }); })();
 
-let sb = null, uid = null, channel = null;
+let sb = null, channel = null;
 let BASE = null;
 let audits = [];
 let statFilter = '';
@@ -445,7 +429,6 @@ function mapAuditRow(r){
     ts: Number(r.ts),
     dia: r.dia,
     auditor: r.auditor || '',
-    uid: r.user_id || null,
     codigo: r.codigo || '',
     sku: r.sku || '',
     barras: r.barras || '',
@@ -467,7 +450,6 @@ async function saveAuditRecord(rec){
     ts: rec.ts,
     dia: rec.dia,
     auditor: rec.auditor,
-    user_id: uid || null,
     codigo: rec.codigo,
     sku: rec.sku,
     barras: rec.barras,
@@ -549,7 +531,7 @@ function addResultRow(code, idx, multi){
     msg.textContent = 'Salvando…';
     msg.style.color = 'var(--muted)';
     const rec = {
-      ts: Date.now(), dia: today(), auditor, uid: uid || null, codigo: code,
+      ts: Date.now(), dia: today(), auditor, codigo: code,
       sku: info ? String(info.sku) : '', barras: info ? info.barras : (/^\d+$/.test(code.replace(/[\s.\-]/g,'')) ? code : ''),
       desc: info ? info.desc : '', reg: info ? info.reg : null, ofr: info ? info.ofr : null,
       desconto: info && info.ofertaAtiva && info.reg ? r2((info.reg - info.ofr) / info.reg * 10000) / 10000 : null,
@@ -803,8 +785,7 @@ $('#processar').addEventListener('click', async () => {
       version: nextVer,
       meta,
       rows: parsedPreview.rows,
-      updated_at: new Date().toISOString(),
-      updated_by: uid || null
+      updated_at: new Date().toISOString()
     }, { onConflict: 'id' });
     if (error) throw error;
     buildIndex(meta, parsedPreview.rows);
@@ -816,7 +797,7 @@ $('#processar').addEventListener('click', async () => {
   }
 });
 
-/* ---------- conexão e autenticação Supabase ---------- */
+/* ---------- conexão direta Supabase ---------- */
 function getConfig(){
   const cfg = window.CT_CONFIG || {};
   const url = (cfg.SUPABASE_URL || ls.get('ct_sb_url') || '').trim().replace(/\/+$/, '');
@@ -826,7 +807,6 @@ function getConfig(){
 
 function showGate(id){
   $('#gate-config').hidden = id !== 'config';
-  $('#gate-login').hidden = id !== 'login';
   $('#app').hidden = id !== 'app';
 }
 
@@ -878,13 +858,6 @@ async function initSupabase(){
     return;
   }
   sb = window.supabase.createClient(url, key);
-  const { data: { session } } = await sb.auth.getSession();
-  if (!session) {
-    showGate('login');
-    return;
-  }
-  uid = session.user.id;
-  if (!auditorIn.value.trim() && session.user.email) auditorIn.value = session.user.email.split('@')[0];
   showGate('app');
   try {
     await loadCloudData();
@@ -906,35 +879,6 @@ $('#fconfig').addEventListener('submit', async e => {
   ls.set('ct_sb_key', key);
   $('#cfg-msg').textContent = '';
   await initSupabase();
-});
-
-$('#cfg-reset').addEventListener('click', () => {
-  ls.del('ct_sb_url');
-  ls.del('ct_sb_key');
-  showGate('config');
-});
-
-$('#flogin').addEventListener('submit', async e => {
-  e.preventDefault();
-  const email = $('#lg-email').value.trim();
-  const password = $('#lg-senha').value;
-  $('#lg-msg').textContent = 'Entrando…';
-  const { data, error } = await sb.auth.signInWithPassword({ email, password });
-  if (error) {
-    $('#lg-msg').textContent = 'Falha no login: ' + error.message;
-    return;
-  }
-  uid = data.user.id;
-  if (!auditorIn.value.trim() && data.user.email) auditorIn.value = data.user.email.split('@')[0];
-  $('#lg-msg').textContent = '';
-  showGate('app');
-  await loadCloudData();
-});
-
-$('#sair').addEventListener('click', async () => {
-  if (sb) await sb.auth.signOut();
-  uid = null;
-  showGate('login');
 });
 
 initSupabase();
